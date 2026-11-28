@@ -2302,7 +2302,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1195819",
       "music_track_name": "The crossroads of change",
-      "live_published_at": "2026-11-26T23:00:29Z"
+      "live_published_at": "2026-11-26T23:00:29Z",
+      "performance": {
+        "views": 714,
+        "likes": 25,
+        "comments": 1,
+        "averageViewPercentage": 77.76,
+        "estimatedMinutesWatched": 813
+      },
+      "performance_captured_at": "2026-11-28T23:02:40.105671+00:00"
     },
     {
       "fact_number": 269,
@@ -2335,7 +2343,8 @@
       "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_270_cenotes/narration.wav",
       "related_video_id": null,
       "music_track_id": "jamendo:169206",
-      "music_track_name": "Requiem"
+      "music_track_name": "Requiem",
+      "live_published_at": "2026-11-28T23:00:33Z"
     },
     {
       "fact_number": 271,
@@ -2352,6 +2361,22 @@
       "related_video_id": null,
       "music_track_id": "jamendo:14024",
       "music_track_name": "Legends"
+    },
+    {
+      "fact_number": 272,
+      "topic": "Blood Falls",
+      "state": "playlist_added",
+      "youtube_id": "SdVoIsnLdhc",
+      "playlist_id": "PLOOM2rEPGwC0",
+      "title": "Fact 272: 5 Facts You Didn't Know About Blood Falls",
+      "category": "Nature Facts",
+      "published_at": "2026-11-28T23:06:52.754999+00:00",
+      "scheduled_publish_at": "2026-11-30T23:00:00Z",
+      "narration_duration_seconds": 100.1,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_272_blood_falls/narration.wav",
+      "related_video_id": null,
+      "music_track_id": "jamendo:843407",
+      "music_track_name": "the end of the innocence"
     }
   ],
   "next_fact_number": 191
