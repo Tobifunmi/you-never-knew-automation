@@ -1,14 +1,14 @@
 {
   "gemini": {
-    "count": 349,
+    "count": 351,
     "since": "2026-08-21",
-    "last_call": "2026-11-28 23:03 UTC",
+    "last_call": "2026-11-29 23:02 UTC",
     "videos": []
   },
   "jamendo": {
-    "count": 132,
+    "count": 137,
     "since": "2026-08-21",
-    "last_call": "2026-11-28 23:05 UTC",
+    "last_call": "2026-11-29 23:06 UTC",
     "videos": []
   },
   "youtube_upload": {
@@ -51,7 +51,7 @@
     "last_call": "2026-08-25 23:14 UTC"
   },
   "pixabay": {
-    "count": 837,
+    "count": 847,
     "since": "2026-08-25",
     "videos": [
       185,
@@ -139,12 +139,13 @@
       269,
       270,
       271,
-      272
+      272,
+      273
     ],
-    "last_call": "2026-11-28 23:04 UTC"
+    "last_call": "2026-11-29 23:04 UTC"
   },
   "pexels": {
-    "count": 487,
+    "count": 495,
     "since": "2026-08-25",
     "videos": [
       185,
@@ -231,24 +232,25 @@
       269,
       270,
       271,
-      272
+      272,
+      273
     ],
-    "last_call": "2026-11-28 23:04 UTC"
+    "last_call": "2026-11-29 23:04 UTC"
   },
   "youtube_analytics": {
-    "count": 97,
+    "count": 98,
     "since": "2026-08-28",
     "videos": [],
-    "last_call": "2026-11-28 23:02 UTC"
+    "last_call": "2026-11-29 23:02 UTC"
   },
   "youtube_data_status": {
-    "count": 404,
+    "count": 407,
     "since": "2026-08-28",
     "videos": [],
-    "last_call": "2026-11-28 23:06 UTC"
+    "last_call": "2026-11-29 23:02 UTC"
   },
   "kokoro": {
-    "count": 86,
+    "count": 87,
     "since": "2026-08-28",
     "videos": [
       189,
@@ -332,8 +334,9 @@
       269,
       270,
       271,
-      272
+      272,
+      273
     ],
-    "last_call": "2026-11-28 23:04 UTC"
+    "last_call": "2026-11-29 23:04 UTC"
   }
 }

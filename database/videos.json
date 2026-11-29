@@ -2327,7 +2327,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
       "music_track_name": "Slow",
-      "live_published_at": "2026-11-27T23:00:37Z"
+      "live_published_at": "2026-11-27T23:00:37Z",
+      "performance": {
+        "views": 117,
+        "likes": 2,
+        "comments": 0,
+        "averageViewPercentage": 67.54,
+        "estimatedMinutesWatched": 103
+      },
+      "performance_captured_at": "2026-11-29T23:02:26.880517+00:00"
     },
     {
       "fact_number": 270,
@@ -2360,7 +2368,8 @@
       "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_271_lake_baikal/narration.wav",
       "related_video_id": null,
       "music_track_id": "jamendo:14024",
-      "music_track_name": "Legends"
+      "music_track_name": "Legends",
+      "live_published_at": "2026-11-29T23:00:25Z"
     },
     {
       "fact_number": 272,
