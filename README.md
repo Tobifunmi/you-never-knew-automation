@@ -22,7 +22,7 @@ Monitor Credit Usage Here - https://you-never-knew.netlify.app/
 | Footage (Pixabay → Pexels waterfall, relevance-checked, variety-enforced) | ✅ Done |
 | Captions (local Whisper, burned-in ASS) | ✅ Done |
 | Render (FFmpeg, 1080×1920) | ✅ Done |
-| Background music (Jamendo, loops short tracks to fill narration length, 5-tier search fallback) | ✅ Done |
+| Background music (Jamendo, loops short tracks to fill narration length, 7-tier selection: 5 filtered Jamendo searches → unfiltered-listing fallback → bundled local track) | ✅ Done |
 | Topic engine + fact numbering | ✅ Done |
 | Autonomous topic/script generation (Gemini) | ✅ Done |
 | 48h YouTube Analytics feedback loop (feeds topic selection) | ✅ Done |
@@ -161,35 +161,84 @@ prefers a track at least as long as the narration, otherwise the longest
 track of 15 s or more (`MIN_LOOPABLE_DURATION`), which `mix_background_music()`
 loops to fill the video.
 
-**Search tiers.** If a search yields nothing usable, the next, looser tier
+**Search tiers.** If a tier yields nothing usable, the next, looser tier
 runs. The first tier that produces a track wins:
 
 1. Topic tags + `speed=medium`
 2. `cinematic` + `speed=medium`
 3. Topic tags, any speed
 4. `cinematic`, any speed
-5. Last resort: `ambient`, `vocalinstrumental=instrumental`,
+5. Last resort search: `ambient`, `vocalinstrumental=instrumental`,
    `order=popularity_month`
+6. **Unfiltered listing, filtered locally** (added 30 Nov 2026). Fetches up
+   to 3 random pages (200 tracks each, random offsets in `[0, 20000)`) of
+   Jamendo's *plain* `/tracks` listing, using only `limit`, `offset` and
+   `include=musicinfo`, and does all the filtering in Python: tracks marked
+   `vocal` are dropped; each remaining track scores +10 if
+   `musicinfo.vocalinstrumental` is `instrumental`, plus +1 for every
+   genre/tag that matches the topic's vibe tags or a short list of
+   background-friendly words (`FALLBACK_VIBE_WORDS`). It stops early once 25
+   instrumental candidates are found, then picks from the highest-scoring
+   group using the same rule as the other tiers (full-length first,
+   otherwise the longest loopable track). Blocklist respected. Most catalog
+   tracks carry no genre/tag data, so the vibe match is weak — expect
+   generic instrumentals, not topic-specific music.
+7. **Bundled local track** (added 30 Nov 2026). If everything above fails,
+   `assets/music/Chillout Lofi Live Streaming BGM.<ext>` (committed to the
+   repo, royalty-free per Tobi) is copied to the run's work directory and
+   used; the mixer loops it to the narration length. The lookup is
+   case-insensitive on name and extension (the file's extension is
+   uppercase `.MP3` and the GitHub runner is case-sensitive Linux). The
+   recorded track ID is `local:Chillout Lofi Live Streaming BGM`.
+   Extensions tried: `.mp3 .wav .m4a .ogg .flac`.
 
 Every tier logs how many results Jamendo returned and whether anything was
-usable (`music: tier [...] returned N result(s); ...`). A tier whose API call
-fails is logged and skipped rather than aborting the search. If all five
-tiers come up empty, `MusicError` lists each tier's outcome, so the failure
+usable (`music: tier [...] returned N result(s); ...`). Since 30 Nov the
+code also prints any Jamendo `headers.warnings` (e.g. "parameters are not
+recognized") and, whenever a response comes back empty, the full request URL
+with the client ID masked as `***`. A tier whose API call fails is logged and
+skipped rather than aborting the search. If every tier fails — including a
+missing local file — `MusicError` lists each tier's outcome, so the failure
 email shows whether Jamendo returned nothing or everything was filtered out.
 
-*Why this exists:* on 3 Oct 2026 fact 216 ("LEDs") failed at the music stage
-with the old two-search logic, whose single error message looked identical
-whether Jamendo returned nothing or every result was blocklisted/too short.
-The blocklist held only 7 tracks, so an empty or thin Jamendo response was
-the likely cause, but the logs could not confirm it. The tiers and per-tier
-logging are the fix and the diagnostic.
+*Why tiers 1–5 exist:* on 3 Oct 2026 fact 216 ("LEDs") failed at the music
+stage with the old two-search logic, whose single error message looked
+identical whether Jamendo returned nothing or every result was
+blocklisted/too short. The tiers and per-tier logging are the fix and the
+diagnostic.
 
-A failed music stage fails the whole run (no video is uploaded). The failure
-handler releases the reserved topic, so a re-dispatch is safe. Check the
-Gemini quota first (see above), since a re-run spends more requests.
+*Why tiers 6–7 exist:* on 29 Nov 2026 (23:06 UTC) the scheduled run for fact
+273 failed with all five tiers returning 0 results. Direct API tests on 30
+Nov showed the `JAMENDO_CLIENT_ID` was valid (`status: success`, code 0) and
+the plain listing worked, but **every request using `tags`, `search`,
+`namesearch`, `fuzzytags`, `vocalinstrumental`, `durationbetween` or `order`
+returned `status: success` with 0 results** — an HTTP 200 that looks exactly
+like "no matching tracks". Jamendo's search/sort side appears to have been
+broken or empty on their end (not confirmed by Jamendo; whether it is
+temporary is unknown). The 3 Oct failure had the same signature and was
+probably the same kind of outage. Lesson: a `success` response with 0
+results is **not** proof there are no matches — check `headers.warnings`
+and test the bare listing before assuming the query is wrong. Tiers 6–7 do
+not depend on Jamendo's search index at all. If Jamendo's filtered search
+recovers, tiers 1–5 win again automatically. While it is broken, tiers 1–5
+still run first on every video and spend 5 API calls each time.
+
+Also note: `audiodlallowed` and `audiodownload_allowed` are **not** valid
+query parameters for `/tracks` (Jamendo ignores them and says so in
+`warnings`). `audiodownload_allowed` is returned as a per-track field, and
+`_select()` filters on that instead.
+
+A music-stage failure fails the whole run (no video is uploaded), but this
+now requires all seven tiers to fail, including the local file being
+missing. The failure handler releases the reserved topic, so a re-dispatch
+is safe. Check the Gemini quota first (see above), since a re-run spends more
+requests.
 
 **Blocklisting a track** after a YouTube Content ID claim:
-`python blocklist_track.py <jamendo_id> "reason"`.
+`python blocklist_track.py <jamendo_id> "reason"`. Tracks picked by tier 6
+are random catalog tracks (the `music_track_id` in `videos.json` shows
+which), so after a Jamendo-search outage it is worth watching new uploads
+for claims.
 
 ## Recovering from a flagged/removed video
 
@@ -570,9 +619,11 @@ you-never-knew-automation/
 │   │                             word in the topic, not just the first)
 │   ├── music.py               — Jamendo background track fetch + mix,
 │   │                             loops short tracks to fill narration length;
-│   │                             5 search tiers from topic-specific to a
-│   │                             last-resort instrumental search, with
-│   │                             per-tier result-count logging (see
+│   │                             7 tiers: 5 filtered Jamendo searches, then
+│   │                             an unfiltered-listing fallback filtered
+│   │                             locally, then a bundled local track
+│   │                             (assets/music/), with per-tier result-
+│   │                             count and warning logging (see
 │   │                             Background music section);
 │   │                             VIBE_MAP tags are space-separated (not
 │   │                             "+"-joined) — requests percent-encodes a
@@ -592,6 +643,13 @@ you-never-knew-automation/
 │                                  transient network/5xx errors), playlist
 │                                  management, retry logic, OAuth scopes
 │                                  (upload + Analytics readonly)
+├── assets/
+│   └── music/                  — bundled royalty-free fallback track
+│                                  ("Chillout Lofi Live Streaming BGM.MP3",
+│                                  ~8 MB), tier 7 of the music search; must be
+│                                  committed (the .gitignore has
+│                                  "!assets/music/*" exceptions because it
+│                                  otherwise ignores *.mp3/*.wav)
 ├── test_assets/                — sample scripts
 ├── work/Fact_NNN_slug/          — per-video working directory
 └── .github/workflows/
@@ -676,6 +734,20 @@ you-never-knew-automation/
   24 Oct Kokoro/spaCy failure under Requirements). A lockfile or
   `pip freeze`-based constraints file would remove this class of failure;
   not built yet.
+
+- **Jamendo's filtered search can fail silently.** As of 29–30 Nov 2026,
+  any `/tracks` request with `tags`, `search`, `vocalinstrumental`,
+  `durationbetween` or `order` returned 0 results with `status: success`
+  and no warning, while the plain listing kept working (see Background
+  music). Tiers 6–7 route around it, but the music for those videos is a
+  random, weakly vibe-matched instrumental or the single bundled local
+  track, and tiers 1–5 still burn 5 API calls per run until Jamendo's
+  search recovers. Idea, not built: skip the remaining filtered tiers after
+  two consecutive empty responses.
+- **The bundled fallback track is public.** The repo is public, so
+  `assets/music/` is downloadable by anyone. Tobi has confirmed the track is
+  royalty-free; no license/proof file is stored next to it yet (suggested:
+  `assets/music/LICENSE.txt`).
 
 ## Future work — Shorts "Related Video" (End Screen)
 

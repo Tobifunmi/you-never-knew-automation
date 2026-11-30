@@ -1,12 +1,14 @@
 # MASTER CONTINUATION PROMPT — "You Never Knew" Automated YouTube Shorts Factory
 
 Use this as full context in a new conversation. Reflects the verified state of
-the project as of **29 Oct 2026** (repo read directly via `git clone` of
-`main` at that date). This version supersedes the previous
-`MASTER_CONTINUATION_PROMPT.md` (dated 4 Oct 2026, committed in the automation
-repo root) — that document is out of date in the ways described below
-(new §4n Kokoro/spaCy `OverflowError` + `preshed` pin, new §4o playlist
-`videoNotFound` fix, updated §1/§2/§3/§6/§12). Commit this version over it.
+the project as of **30 Nov 2026** (repo read directly via `git clone` of
+`main` at that date, HEAD `720d743`). This version supersedes the previous
+`MASTER_CONTINUATION_PROMPT.md` (dated 29 Oct 2026) — that document is out of
+date in the ways described below: new **§4q** (Jamendo search-index outage,
+fact 273 failure, unfiltered-listing fallback and bundled local track,
+29–30 Nov), corrected/updated §4p (`storage_state.json`, now explicitly
+postponed by Tobi), and updated §1/§2/§3/§5/§6/§8/§9/§11/§12. Commit this
+version over it.
 
 **Hard project constraint (stated by Tobi, 29 Sep): the Gemini API stays on the
 FREE tier — do not suggest enabling billing/paid tier.** Design around the
@@ -26,6 +28,10 @@ manually (a GitHub token exchange was offered to enable a direct push, but
 Tobi opted to take the file and apply it himself instead). **Re-confirmed 29 Sep**: `git clone` and
 `curl` of `raw.githubusercontent.com/.../main/<path>` both worked from
 `bash_tool`. Default to attempting a clone before asking Tobi to paste files.
+**Re-confirmed 30 Nov**: `git clone` worked; unauthenticated
+`api.github.com` calls from the sandbox hit GitHub's rate limit (HTTP 403),
+so use `git clone`, not the REST API. Tobi again pushed the delivered files
+himself — still no push access for the assistant.
 
 GitHub username: **Tobifunmi** (capitalized). Automation repo:
 `github.com/Tobifunmi/you-never-knew-automation` (public). Dashboard repo:
@@ -88,6 +94,20 @@ so its record had `state: scheduled`, `playlist_id: None` until backfilled.
 Fact 216 appears in `videos.json` as "Solar Panels" (the original "LEDs" topic
 from the 3 Oct failure was evidently replaced, not recovered as-is).
 
+**Latest state (from `database/videos.json`, 30 Nov 2026):** the daily cadence
+has kept running unattended for another month. `videos.json` now has **101
+records** (`topics.json`: 268 completed, none reserved). Facts 262–273 all
+have `state: playlist_added`. Fact 272 ("Blood Falls") is scheduled for
+`2026-11-30T23:00:00Z`; **fact 273 ("Rainbow Eucalyptus", music
+`jamendo:2164`) is scheduled for `2026-12-01T23:00:00Z`** (Dec 2 00:00 Lagos).
+Fact 273 was first attempted by the 29 Nov 23:06 UTC scheduled run with topic
+"Lyrebirds", which **failed at the music stage** (§4q); the topic was
+released (not in `completed`, `reserved` is empty), and the manual re-dispatch
+on 30 Nov (state commit `720d743`, 07:35 UTC) drew a new topic and succeeded
+via the new unfiltered-listing music fallback. No publish slot was
+missed. Facts 189, 212 and 241 still have `playlist_id: None`
+(§12 item M).
+
 The full history of facts 189–194 (the transition documented in the 12 Sep
 version of this file) is unchanged from that document. `database/videos.json`
 and `usage_log.json` in the repo remain the source of truth for anything
@@ -110,7 +130,7 @@ beyond what's summarized here.
 | Footage (Pixabay → Pexels waterfall) | ✅ Done |
 | Captions (local Whisper, burned-in ASS) | ✅ Done |
 | Render (FFmpeg, 1080×1920) | ✅ Done |
-| Background music (Jamendo, loops short tracks, blocklist-aware) | ✅ Done — `+`-encoding bug fixed (§6 item 20). 3 Oct: fact 216 failed with `MusicError`; 5-tier search fallback + per-tier logging **delivered 4 Oct, not yet confirmed pushed or exercised by a live run** — see §4m |
+| Background music (Jamendo, loops short tracks, blocklist-aware) | ✅ Done — 7-tier selection. Tiers 1–5 are the filtered Jamendo searches (§4m, on `main` since Oct). **Tiers 6–7 added 30 Nov (§4q):** an unfiltered-listing fallback filtered in Python (**verified by a live run** — picked `jamendo:2164` after all five filtered tiers returned 0 results) and a bundled local track `assets/music/Chillout Lofi Live Streaming BGM.MP3` (**not yet exercised by a live run**). Jamendo's filtered search (`tags`/`order`/`search`/…) was returning 0 results for every query on 29–30 Nov — still the case at last check; see §4q |
 | Topic engine + fact numbering | ✅ Done |
 | Autonomous topic/script generation (Gemini) | ✅ Done |
 | 48h YouTube Analytics feedback loop (Stage A0) | ✅ Done, gated on real live-publish time (§4a) |
@@ -124,7 +144,7 @@ beyond what's summarized here.
 | Playlist step (Stage I): propagation-aware retry (`videoNotFound` / `playlistNotFound` / 5xx / network), non-fatal | ✅ Patched 29 Oct (§4o) — **verify pushed to `main`; not yet exercised by a live run** |
 | Playlist backfill helper (`backfill_playlist.py`) | ✅ Delivered 29 Oct; dry run verified against the real `videos.json`, not run against YouTube |
 | Kokoro/spaCy `OverflowError` (fact 237, 24 Oct) | ✅ Fixed by pinning `preshed<3.0.13` (commit `de1dda4`, 25 Oct); facts 237–241 produced afterwards (§4n) |
-| **`storage_state.json` committed to the public repo** (Playwright session cookies) | ⚠️ **OPEN, security** — see §4p / §12 item K |
+| **`storage_state.json` committed to the public repo** (Playwright session cookies) | ⚠️ **OPEN, security — postponed by Tobi on 30 Nov ("maybe later")**; see §4p / §12 item K |
 | Shorts "Related video" End Screen | 🔜 Deliberately deferred |
 | Playlist/record ordering bug | ✅ Fixed (historical) |
 
@@ -156,7 +176,11 @@ Verified directly from the live `main.py` this session.
    a historical bug, see §6 item 3).
 6. **Stage E — Captions file** (ASS).
 7. **Stage F — Render.** Normalize → concatenate → background music →
-   burn in captions. Can raise `MusicError` and abort here.
+   burn in captions. The music step (`engines/music.py ::
+   fetch_and_download_background_track()`) tries up to 7 tiers (5 filtered
+   Jamendo searches → unfiltered Jamendo listing filtered locally → bundled
+   local track; §4q) and only raises `MusicError` — aborting the run here —
+   if all seven fail.
 8. **Stage G — Metadata.** Title/description/tags, WordNet-based playlist
    categorization.
 9. **Stage H — Compute scheduling, then upload.**
@@ -759,17 +783,118 @@ changed)**:
 **Status**: delivered as files for Tobi to commit; push not confirmed. Do not
 push to `main` while a run is in progress (§4l).
 
-### 4p. `storage_state.json` is tracked in the public repo (found 29 Oct 2026)
+### 4p. `storage_state.json` is tracked in the public repo (found 29 Oct 2026; re-checked 30 Nov)
 
-While cloning the repo, `storage_state.json` (1.4 KB) was present at the repo
-root, introduced in commit `2108389`. It is a Playwright browser-session file
-containing cookie names/values (e.g. a `__Secure-YNID` cookie), left over from
-the shelved Related Video prototype (`playwright_login.py`). It is **not** in
-`.gitignore`. The README already says never to commit it. Whether the cookies
-are still live is unknown, but they remain readable in history even after
-deletion. Recommended (not yet done): `git rm --cached storage_state.json`, add
-to `.gitignore`, sign out of other sessions / change the Google password to
-invalidate the cookies; history rewriting is optional once the cookies are dead.
+`storage_state.json` (1.4 KB) sits at the repo root, tracked since commit
+`2108389` (20 Aug 2026 — the only commit that ever touched it). It is a
+Playwright browser-session file used by `engines/related_video.py` and
+generated by `playwright_login.py` for the shelved Related Video / End Screen
+prototype; it runs locally only — `daily-video.yml` does not reference it.
+
+**Re-check, 30 Nov (cookie names only, values not read out):** four cookies —
+`__Secure-YNID` (`.youtube.com`), `__Host-GAPS` and `OTZ`
+(`accounts.google.com`), `__Secure-ENID` (`.google.com`). The main Google
+login cookies (`SID`, `HSID`, `SSID`, `__Secure-1PSID/3PSID`) are **not**
+present, and the snapshot is over three months old, so account takeover from
+this file alone looks unlikely — but it cannot be ruled out (`__Host-GAPS`
+belongs to Google's sign-in flow, and whether the session is still valid was
+not tested). The README and `playwright_login.py` both say never to commit
+it. **Correction to the 29 Oct note:** the file *is* now listed in
+`.gitignore`, but because it was already tracked the ignore rule has no
+effect.
+
+**Status: still open. Tobi explicitly postponed it on 30 Nov ("I don't want
+to do that yet. Maybe later").** Do not push the fix on his behalf. When he
+is ready: sign out of other Google sessions / change the password so the
+cookies are dead (this matters more than deleting the file, since the old
+version stays in git history), then `git rm --cached storage_state.json`,
+commit and push (the local copy stays on disk, so `related_video.py` keeps
+working; regenerate with `playwright_login.py` after revoking, ideally storing
+it as a secret rather than committing it). History rewriting
+(`git filter-repo`) is optional once the cookies are dead.
+
+### 4q. Jamendo search-index outage, fact 273 failure, unfiltered fallback and local fallback track (29–30 Nov 2026)
+
+**Incident**: Actions run `46320847352` (29 Nov, 23:06 UTC, production) failed
+at "Fetching background music (Jamendo)" for fact 273 (topic "Lyrebirds"):
+`MusicError: No Jamendo track >= 15.0s found after 5 search tiers` with
+`0 result(s)` at every tier, including the last-resort `ambient` +
+`vocalinstrumental=instrumental` search. The same signature as fact 216
+(§4m, 3 Oct) — which was therefore probably the same kind of outage rather
+than a tag/blocklist problem (inference, not confirmed).
+
+**Diagnosis (verified by direct API calls Tobi ran from PowerShell, 30 Nov):**
+- `JAMENDO_CLIENT_ID` is valid: `status: success`, `code: 0`. (A test with a
+  literal placeholder ID returned `code 5 Invalid Client Id` — an artifact of
+  the test, not the cause.) The local `.env` key works.
+- The **plain `/tracks` listing works**: `limit` up to 200, `offset` paging,
+  `include=musicinfo`. Pages at different offsets don't overlap; a page at
+  `offset=5000` had 196/200 tracks usable (>=15 s, download allowed), though
+  many are vocal and most have empty genre/tag fields.
+- **Every request with `tags`, `search`, `namesearch`, `fuzzytags`,
+  `vocalinstrumental`, `durationbetween` or `order`** (e.g.
+  `order=popularity_month|popularity_week|releasedate_desc`) returned
+  `status: success`, `results_count: 0`, no warnings. Jamendo's search/sort
+  side appears broken or empty on their end. Not confirmed by Jamendo;
+  whether it is temporary is unknown.
+- `audiodlallowed` and `audiodownload_allowed` are **not recognized**
+  parameters for `/tracks` (Jamendo's `warnings` field says so). The old code
+  sent `audiodownload_allowed=true`; it was ignored, and the old code never
+  read `warnings`, which is why nothing surfaced the problem.
+- Lesson: `status: success` + 0 results is indistinguishable from "no
+  matching tracks" unless you read `headers.warnings` and test the bare
+  listing.
+
+**Fix (`engines/music.py`; commits `4c7b5d9` and `3033b92` on `main`, 30 Nov):**
+- `_query()` prints Jamendo `headers.warnings`, and prints the request URL
+  (client ID masked as `***`) whenever a response has 0 results.
+- `audiodownload_allowed` removed from the query; `_select()` now filters on
+  each track's own `audiodownload_allowed` flag (missing flag = allowed).
+- **Tier 6 `_unfiltered_fallback()`**: up to 3 random pages
+  (`FALLBACK_PAGE_SIZE=200`, offsets random in `[0, FALLBACK_MAX_OFFSET=20000)`)
+  of the plain listing with `include=musicinfo`; drops tracks marked `vocal`;
+  score = +10 if `instrumental`, +1 per genre/vartag matching the topic's vibe
+  tags or `FALLBACK_VIBE_WORDS`; stops early at 25 instrumental candidates;
+  picks via `_select()` from the highest-scoring group (full-length first,
+  else longest loopable, blocklist respected).
+- **Tier 7 bundled local track**: `assets/music/Chillout Lofi Live Streaming
+  BGM.MP3` (8.2 MB; royalty-free and not Content-ID-flaggable per Tobi's own
+  check, not independently verified). `_use_local_fallback()` copies it to
+  `output_path` and returns `track_id` `local:Chillout Lofi Live Streaming
+  BGM`. `_find_local_fallback()` matches name and extension
+  case-insensitively — **the file was uploaded with an uppercase `.MP3`
+  extension and the Actions runner is case-sensitive Linux, so the first
+  version (exact lowercase `.mp3`) would have missed it**; caught in review
+  before any run needed it, fixed in `3033b92`. Folder resolved from
+  `Path(__file__).parent.parent / "assets" / "music"`.
+- `.gitignore` ignores `*.mp3`/`*.wav`, so `!assets/music/` and
+  `!assets/music/*` exceptions were appended to it; the track is tracked on
+  `main` (verified in the 30 Nov clone).
+- The all-tiers-failed message now says 7 tiers.
+
+**Verification**: manual re-dispatch on 30 Nov (state commit `720d743`):
+all five filtered tiers returned 0 results; the unfiltered tier collected 134
+non-vocal candidates and picked **`jamendo:2164`** ("La sixième porte de
+Shanaaghar", score 14); the run completed, fact 273 (now "Rainbow
+Eucalyptus") is `playlist_added`, scheduled `2026-12-01T23:00:00Z`. The local
+track tier has **not** been exercised by a live run. A syntax check and a
+local test of the case-insensitive lookup against a stand-in `.MP3` file
+passed.
+
+**Caveats / watch items**:
+- Tier 6 music is a random catalog pick with weak vibe matching (most tracks
+  are untagged). It may also carry Content ID risk like any Jamendo track —
+  watch fact 273's upload (`jamendo:2164`); if flagged:
+  `python blocklist_track.py 2164 "reason"`.
+- While Jamendo's search is broken, tiers 1–5 still run first on every video
+  and spend 5 usage-tracked Jamendo calls each time. Idea, not built: skip the
+  remaining filtered tiers after two consecutive empty responses.
+- The repo is public, so the bundled track is downloadable by anyone; no
+  license/proof file is stored beside it (suggested `assets/music/LICENSE.txt`,
+  not done). A single local track means identical music on every video that
+  ever reaches tier 7.
+- Jamendo's free-tier terms are non-commercial only (README, Known
+  limitations) — applies to tiers 1–6, not to the local track.
 
 ---
 
@@ -822,7 +947,14 @@ you-never-knew-automation/
 │                                    trusting either master prompt's count.
 │   ├── playlists.json             — legacy, unused
 │   ├── usage_log.json             — self-tracked API call counts, committed
-│   └── music_blocklist.json       — Jamendo track exclusion list
+│   └── music_blocklist.json       — Jamendo track exclusion list (11
+│                                    entries as of 30 Nov)
+├── assets/
+│   └── music/                     — NEW 30 Nov (§4q): bundled fallback
+│                                    track "Chillout Lofi Live Streaming
+│                                    BGM.MP3" (8.2 MB), tier 7 of the music
+│                                    search; .gitignore has !assets/music/*
+│                                    exceptions
 ├── engines/
 │   ├── topic_engine.py
 │   ├── numbering.py                — record_video_state(),
@@ -857,9 +989,13 @@ you-never-knew-automation/
 │   ├── renderer.py
 │   ├── metadata.py                 — WordNet category-guessing fix, §6/§7
 │   ├── music.py                     — Jamendo, VIBE_MAP fix §4c/§6 item 20.
-│   │                                  4 Oct: 5-tier search fallback with
-│   │                                  per-tier logging (§4m) — delivered,
-│   │                                  push/live run not yet confirmed
+│   │                                  4 Oct: 5-tier filtered search with
+│   │                                  per-tier logging (§4m, on `main`).
+│   │                                  30 Nov: + tier 6 unfiltered-listing
+│   │                                  fallback, tier 7 bundled local track,
+│   │                                  warnings/URL logging, client-side
+│   │                                  download-allowed check (§4q) —
+│   │                                  on `main`, tier 6 verified live
 │   ├── notifications.py             — Gmail SMTP failure emails; confirmed
 │                                     working this session (§4h) — prior
 │                                     WinError 10060 concern appears
@@ -1023,7 +1159,16 @@ this session.)*
     `playlistNotFound`. Fixed with propagation-aware retry + a
     `backfill_playlist.py` helper. Full detail §4o.
 32. **NEW, 29 Oct** — `storage_state.json` (browser cookies) found tracked in
-    the public repo. Open. Full detail §4p.
+    the public repo. Open (postponed by Tobi, 30 Nov). Full detail §4p.
+33. **NEW, 29–30 Nov** — Fact 273 ("Lyrebirds") run failed with `MusicError`,
+    0 results at all five tiers: Jamendo's filtered search
+    (`tags`/`order`/`search`/`vocalinstrumental`/`durationbetween`) returned
+    `status: success` with 0 results for every query while the plain listing
+    worked; the old code also ignored `warnings` and sent an unrecognized
+    `audiodownload_allowed` param. Fixed with an unfiltered-listing fallback,
+    a bundled local track (found/fixed a case-sensitivity bug in its lookup
+    — uppercase `.MP3` vs Linux), and warning/URL logging. Verified live for
+    tier 6. Full detail §4q.
 
 ---
 
@@ -1053,6 +1198,9 @@ never reclassified.
   adopted; neither tier would have changed anything about this pipeline's
   actual constraints (the narration cost problem was solved by the Kokoro
   swap instead, §4 in the 28 Aug document).
+- **Cleaning up `storage_state.json`** (§4p / §12 item K) — Tobi postponed it
+  on 30 Nov ("maybe later"). It stays listed as an open security item; do not
+  act on it without his go-ahead.
 - **Full Google OAuth verification (CASA)** for the `youtube.upload`
   restricted scope — considered and explicitly abandoned this session
   (§4e). "In production" publishing status was sufficient to fix the actual
@@ -1071,6 +1219,9 @@ never reclassified.
 
 **Local `.env` / files**: `credentials.json` (OAuth Desktop app client,
 never committed), `token.json` (gitignored, mirrors `YOUTUBE_TOKEN_JSON`).
+`JAMENDO_CLIENT_ID` verified valid on 30 Nov via a direct API call (§4q) —
+if Jamendo returns 0 results again, rule out credentials by checking
+`headers.status`/`code` first (`code 5` = bad client ID).
 
 **cron-job.org job config (external to both repos)**: a fine-grained GitHub
 PAT scoped to just `you-never-knew-automation` with Actions: Read and write,
@@ -1162,21 +1313,58 @@ Carried forward, reinforced again this session:
   video" section) rather than re-deriving them from scratch next time it
   happens.
 
+- **Windows PowerShell gotchas (Tobi's local shell).** `curl` is an alias for
+  `Invoke-WebRequest` (security prompt, awkward output) — give `curl.exe` or
+  `Invoke-RestMethod` instead. Multi-line blocks pasted into the terminal can
+  collapse onto one line and fail with parser errors — give semicolon-joined
+  one-liners or a short `.ps1` file. Variables from an earlier command don't
+  survive a terminal restart, so each test block should define what it uses.
+  Placeholder text in a command (e.g. `REAL_ID_HERE`) gets sent literally:
+  read secrets from `.env` in the command itself instead of asking Tobi to
+  paste them.
+- **Respect postponements.** When Tobi says he'll do something later (e.g.
+  the `storage_state.json` cleanup), keep the item listed but don't push it
+  again unprompted.
+
 ---
 
 ## 12. Open items for the next session
 
+**New (30 Nov) — do these first:**
+
+R. **Listen to / watch fact 273** (`jamendo:2164`, tier-6 pick for the
+   2026-12-01T23:00:00Z slot) for a Content ID claim. If flagged:
+   `python blocklist_track.py 2164 "reason"`, then commit the blocklist.
+S. **Read the music tier log in the next runs** (§4q): which tier wins? If
+   Jamendo's filtered search has recovered, tiers 1–5 win again; if it is
+   still broken, tier 6 wins. If tier 7 ever fires, the record's
+   `music_track_id` will be `local:Chillout Lofi Live Streaming BGM` — that
+   path has never been exercised live.
+T. **Optional hardening (not built, none required)**: skip the remaining
+   filtered tiers after two consecutive empty responses; add
+   `assets/music/LICENSE.txt` documenting the local track's source/license;
+   consider a few bundled tracks for variety.
+U. **Postponed by Tobi, 30 Nov:** `storage_state.json` cleanup — item K below.
+V. **Commit these updated docs** (MASTER prompt + README) — not while a run is
+   in progress.
+
 **New (29 Oct) — do these first:**
 
-K. **Security: remove `storage_state.json` from the public repo** (§4p):
+K. **Security: remove `storage_state.json` from the public repo** (§4p;
+   *postponed by Tobi on 30 Nov, still open*):
    `git rm --cached storage_state.json`, add to `.gitignore`, then sign out of
    other Google sessions / change the Google password so the cookies in history
    are dead.
 L. **Push the patched `engines/youtube.py` and `backfill_playlist.py`** (§4o),
    plus this MASTER prompt and the README — not while a run is in progress.
+   *30 Nov check:* the `youtube.py` retry patch **is** on `main` (the
+   `Playlist add not ready` log line is present), but **`backfill_playlist.py`
+   is NOT in the repo** even though the README documents it.
 M. **Backfill fact 241**: `python backfill_playlist.py 241`, then commit the
    updated `database/videos.json` (record currently `state: scheduled`,
    `playlist_id: None`). Optionally check facts 189/212 (cosmetic).
+   *30 Nov check:* still unresolved — facts 189, 212 and 241 all still have
+   `playlist_id: None`, and `backfill_playlist.py` is missing (see L).
 N. **Confirm the next live run exercises the new playlist retry** — look for
    `Playlist add not ready (attempt ...)` lines in the Stage I log. If a
    playlist failure email still arrives after the ~2m15s window, check for a
@@ -1239,6 +1427,9 @@ H. **Recover from the failed fact 216 run.** Buffer holds only fact 215
 I. **(Landed on `main` — verified in the 29 Oct clone: `engines/music.py` contains the tiered search.)** Still worth reading the tier log lines
    in the next run** (§4m). If tier logs show 0 results at every tier, the
    cause is Jamendo/credentials (e.g. `JAMENDO_CLIENT_ID`), not tag choice.
+   **Answered 30 Nov (§4q):** it happened — all five tiers returned 0 results
+   with a *valid* key; the cause was Jamendo's search/sort side (the plain
+   listing still worked), not credentials or tags.
 
 **Resolved (4 Oct):**
 
