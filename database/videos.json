@@ -2386,6 +2386,22 @@
       "related_video_id": null,
       "music_track_id": "jamendo:843407",
       "music_track_name": "the end of the innocence"
+    },
+    {
+      "fact_number": 273,
+      "topic": "Rainbow Eucalyptus",
+      "state": "playlist_added",
+      "youtube_id": "3EuLAQfzjpc",
+      "playlist_id": "PLUA2Lnfg4FRI",
+      "title": "Fact 273: 5 Facts You Didn't Know About Rainbow Eucalyptus",
+      "category": "Amazing Facts",
+      "published_at": "2026-11-30T07:35:21.800162+00:00",
+      "scheduled_publish_at": "2026-12-01T23:00:00Z",
+      "narration_duration_seconds": 95.92,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_273_rainbow_eucalyptus/narration.wav",
+      "related_video_id": null,
+      "music_track_id": "jamendo:2164",
+      "music_track_name": "La sixième porte de Shanaaghar"
     }
   ],
   "next_fact_number": 191

@@ -1,26 +1,26 @@
 {
   "gemini": {
-    "count": 351,
+    "count": 357,
     "since": "2026-08-21",
-    "last_call": "2026-11-29 23:02 UTC",
+    "last_call": "2026-11-30 07:28 UTC",
     "videos": []
   },
   "jamendo": {
-    "count": 137,
+    "count": 143,
     "since": "2026-08-21",
-    "last_call": "2026-11-29 23:06 UTC",
+    "last_call": "2026-11-30 07:33 UTC",
     "videos": []
   },
   "youtube_upload": {
-    "count": 90,
+    "count": 91,
     "since": "2026-08-21",
-    "last_call": "2026-11-28 23:06 UTC",
+    "last_call": "2026-11-30 07:35 UTC",
     "videos": []
   },
   "youtube_playlist_list": {
-    "count": 90,
+    "count": 91,
     "since": "2026-08-21",
-    "last_call": "2026-11-28 23:06 UTC",
+    "last_call": "2026-11-30 07:35 UTC",
     "videos": []
   },
   "youtube_playlist_create": {
@@ -30,15 +30,15 @@
     "videos": []
   },
   "youtube_playlist_item_list": {
-    "count": 89,
+    "count": 90,
     "since": "2026-08-21",
-    "last_call": "2026-11-28 23:06 UTC",
+    "last_call": "2026-11-30 07:35 UTC",
     "videos": []
   },
   "youtube_playlist_item_insert": {
-    "count": 89,
+    "count": 90,
     "since": "2026-08-21",
-    "last_call": "2026-11-28 23:06 UTC",
+    "last_call": "2026-11-30 07:35 UTC",
     "videos": []
   },
   "elevenlabs": {
@@ -51,7 +51,7 @@
     "last_call": "2026-08-25 23:14 UTC"
   },
   "pixabay": {
-    "count": 847,
+    "count": 857,
     "since": "2026-08-25",
     "videos": [
       185,
@@ -142,10 +142,10 @@
       272,
       273
     ],
-    "last_call": "2026-11-29 23:04 UTC"
+    "last_call": "2026-11-30 07:31 UTC"
   },
   "pexels": {
-    "count": 495,
+    "count": 501,
     "since": "2026-08-25",
     "videos": [
       185,
@@ -235,7 +235,7 @@
       272,
       273
     ],
-    "last_call": "2026-11-29 23:04 UTC"
+    "last_call": "2026-11-30 07:31 UTC"
   },
   "youtube_analytics": {
     "count": 98,
@@ -244,13 +244,13 @@
     "last_call": "2026-11-29 23:02 UTC"
   },
   "youtube_data_status": {
-    "count": 407,
+    "count": 410,
     "since": "2026-08-28",
     "videos": [],
-    "last_call": "2026-11-29 23:02 UTC"
+    "last_call": "2026-11-30 07:35 UTC"
   },
   "kokoro": {
-    "count": 87,
+    "count": 88,
     "since": "2026-08-28",
     "videos": [
       189,
@@ -337,6 +337,6 @@
       272,
       273
     ],
-    "last_call": "2026-11-29 23:04 UTC"
+    "last_call": "2026-11-30 07:30 UTC"
   }
 }
