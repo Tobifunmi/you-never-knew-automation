@@ -2352,7 +2352,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:169206",
       "music_track_name": "Requiem",
-      "live_published_at": "2026-11-28T23:00:33Z"
+      "live_published_at": "2026-11-28T23:00:33Z",
+      "performance": {
+        "views": 167,
+        "likes": 3,
+        "comments": 0,
+        "averageViewPercentage": 72.37,
+        "estimatedMinutesWatched": 151
+      },
+      "performance_captured_at": "2026-11-30T23:02:23.979504+00:00"
     },
     {
       "fact_number": 271,
@@ -2385,7 +2393,8 @@
       "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_272_blood_falls/narration.wav",
       "related_video_id": null,
       "music_track_id": "jamendo:843407",
-      "music_track_name": "the end of the innocence"
+      "music_track_name": "the end of the innocence",
+      "live_published_at": "2026-11-30T23:00:24Z"
     },
     {
       "fact_number": 273,
@@ -2402,6 +2411,22 @@
       "related_video_id": null,
       "music_track_id": "jamendo:2164",
       "music_track_name": "La sixième porte de Shanaaghar"
+    },
+    {
+      "fact_number": 274,
+      "topic": "Great Blue Hole",
+      "state": "playlist_added",
+      "youtube_id": "bCt1ziatriM",
+      "playlist_id": "PLOOM2rEPGwC0",
+      "title": "Fact 274: 5 Facts You Didn't Know About Great Blue Hole",
+      "category": "Nature Facts",
+      "published_at": "2026-11-30T23:08:58.178262+00:00",
+      "scheduled_publish_at": "2026-12-02T23:00:00Z",
+      "narration_duration_seconds": 104.12,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_274_great_blue_hole/narration.wav",
+      "related_video_id": null,
+      "music_track_id": "jamendo:35054",
+      "music_track_name": "Fermarsi a riflettere"
     }
   ],
   "next_fact_number": 191
