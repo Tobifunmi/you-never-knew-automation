@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import random
+import shutil
 import subprocess
 from pathlib import Path
 import json
@@ -45,7 +46,77 @@ VIBE_MAP = {
 # mix_background_music() loops it to fill the remaining length.
 MIN_LOOPABLE_DURATION = 15.0
 
+# --- Unfiltered-listing fallback -------------------------------------------
+# Added Nov 2026 after Jamendo's filtered search (tags=, order=, search=,
+# vocalinstrumental=, durationbetween=) began returning 0 results for every
+# query while the plain /tracks listing (limit / offset / include) kept
+# working normally. When all filtered tiers come up empty we fall back to
+# fetching random pages of the plain listing and filtering locally.
+FALLBACK_PAGE_SIZE = 200
+FALLBACK_PAGES = 3           # max pages to sample before giving up
+FALLBACK_MAX_OFFSET = 20000  # random offsets are drawn from [0, this)
+FALLBACK_ENOUGH_CANDIDATES = 25
+# Generic "background-friendly" words, scored in addition to the topic tags.
+FALLBACK_VIBE_WORDS = {
+    "cinematic", "ambient", "atmospheric", "soundtrack", "film", "peaceful",
+    "documentary", "downtempo", "electronic", "orchestral", "calm", "dark",
+    "space", "chillout", "newage",
+}
+
+# --- Local fallback track ---------------------------------------------------
+# Absolute last resort if Jamendo is completely unusable: a royalty-free
+# track committed to the repo. Must be checked into git (and not ignored by
+# .gitignore) so it exists on the GitHub Actions runner too.
+# The folder is resolved from this file's location (engines/ -> project
+# root), so it works no matter which directory the script is launched from.
+# The extension is auto-detected: any file in the folder named
+# "<LOCAL_FALLBACK_STEM>.<audio ext>" is used.
+# mix_background_music() loops it if it's shorter than the narration.
+LOCAL_FALLBACK_DIR = Path(__file__).resolve().parent.parent / "assets" / "music"
+LOCAL_FALLBACK_STEM = "Chillout Lofi Live Streaming BGM"
+LOCAL_FALLBACK_EXTS = (".mp3", ".wav", ".m4a", ".ogg", ".flac")
+
 MUSIC_BLOCKLIST_PATH = Path("database/music_blocklist.json")
+
+
+def _find_local_fallback() -> Path | None:
+    """Returns the bundled fallback track's path, or None if it isn't there."""
+    for ext in LOCAL_FALLBACK_EXTS:
+        candidate = LOCAL_FALLBACK_DIR / f"{LOCAL_FALLBACK_STEM}{ext}"
+        if candidate.exists():
+            return candidate
+    return None
+
+
+def _use_local_fallback(output_path: str) -> dict | None:
+    """
+    Copies the bundled local fallback track to output_path and returns the
+    same result dict shape as a Jamendo download. Returns None (instead of
+    raising) if the file is missing so the caller can raise one clear error
+    covering every tier.
+    """
+    source = _find_local_fallback()
+    if source is None:
+        print(
+            f"music: local fallback track '{LOCAL_FALLBACK_STEM}' not found in "
+            f"{LOCAL_FALLBACK_DIR} (looked for {', '.join(LOCAL_FALLBACK_EXTS)})."
+        )
+        return None
+    try:
+        output_file = Path(output_path)
+        output_file.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, output_file)
+    except Exception as e:
+        print(f"music: failed to copy local fallback track: {e}")
+        return None
+
+    print(f"music: using local fallback track {source.name}.")
+    return {
+        "path": str(output_file),
+        "track_id": f"local:{source.stem}",
+        "track_name": source.stem,
+        "track_url": None,
+    }
 
 
 def _load_blocklist() -> set:
@@ -116,10 +187,16 @@ def fetch_and_download_background_track(
          which mix_background_music() will loop to fill the narration length.
       3. Same two tiers again on a broader "cinematic" tag fallback if the
          topic-specific tags returned nothing usable.
+      4. If every filtered search returns nothing (Jamendo's search index
+         has been seen failing while the plain listing still works), sample
+         random pages of the plain unfiltered listing and filter locally
+         (instrumental preferred, vibe keywords scored).
+      5. If even that fails, use the bundled local track at
+         assets/music/ (royalty-free, looped by the mixer if needed).
 
     Only raises MusicError if nothing at or above MIN_LOOPABLE_DURATION turns
-    up in either tag search — i.e. genuinely no usable track exists, not just
-    "nothing long enough to avoid looping."
+    up in any of the above and the local file is missing — i.e. genuinely no
+    usable track exists, not just "nothing long enough to avoid looping."
     """
     client_id = client_id or os.getenv("JAMENDO_CLIENT_ID")
     if not client_id:
@@ -128,12 +205,15 @@ def fetch_and_download_background_track(
     tags = get_vibe_tags(topic)
     url = "https://api.jamendo.com/v3.0/tracks/"
 
+    # NOTE: "audiodownload_allowed" used to be sent as a query filter here,
+    # but Jamendo reports it as an unrecognized parameter for /tracks (it's
+    # ignored). The same flag is returned on every track, so it's checked
+    # client-side in _select() instead.
     params = {
         "client_id": client_id,
         "format": "json",
         "tags": tags,
         "speed": "medium",
-        "audiodownload_allowed": "true",
         "audioformat": "mp32",  # Good quality VBR MP3
         "order": "popularity_total",
         "limit": 20,
@@ -162,7 +242,17 @@ def fetch_and_download_background_track(
                 f"{api_status.get('error_message', 'no error message provided')}"
             )
 
-        return data.get("results", [])
+        # A "success" response can still carry warnings (e.g. unrecognized
+        # parameters that were silently ignored). Log them so they're
+        # visible in the Actions log instead of invisible.
+        if api_status.get("warnings"):
+            print(f"music: Jamendo warning: {api_status['warnings']}")
+
+        results = data.get("results", [])
+        if not results:
+            safe_url = response.url.replace(str(query_params.get("client_id", "")), "***")
+            print(f"music: Jamendo returned 0 results for {safe_url}")
+        return results
 
     def _select(results: list) -> dict | None:
         blocklist = _load_blocklist()
@@ -171,6 +261,11 @@ def fetch_and_download_background_track(
         removed = before_count - len(results)
         if removed:
             print(f"music: blocklist removed {removed} candidate track(s) from consideration.")
+
+        # Only tracks Jamendo allows us to download. (Missing flag is treated
+        # as allowed so older responses without the field still work; the
+        # download step fails loudly if there's genuinely no URL.)
+        results = [t for t in results if t.get("audiodownload_allowed", True)]
 
         # Tier 1: full-length, no loop needed.
         full_length = [t for t in results if float(t.get("duration", 0)) >= min_duration]
@@ -182,6 +277,66 @@ def fetch_and_download_background_track(
         if loopable:
             return max(loopable, key=lambda t: float(t.get("duration", 0)))
 
+        return None
+
+    def _unfiltered_fallback() -> dict | None:
+        """
+        Samples random pages of the plain /tracks listing (no tags / order /
+        search / vocalinstrumental params, which Jamendo's search index has
+        been returning 0 results for) and filters locally.
+
+        Scoring per track:
+          +10 if musicinfo says it's instrumental
+          +1  per genre/tag that matches the topic tags or generic
+              background-friendly words
+        Tracks explicitly marked "vocal" are excluded. The highest-scoring
+        group that _select() can use wins, so instrumental + on-vibe tracks
+        are preferred, but anything not explicitly vocal is still usable
+        if nothing better exists.
+        """
+        wanted = {w.lower() for w in tags.split()} | FALLBACK_VIBE_WORDS
+        scored: list[tuple[int, dict]] = []
+
+        for _ in range(FALLBACK_PAGES):
+            offset = random.randrange(0, FALLBACK_MAX_OFFSET, FALLBACK_PAGE_SIZE)
+            page_params = {
+                "client_id": client_id,
+                "format": "json",
+                "limit": FALLBACK_PAGE_SIZE,
+                "offset": offset,
+                "include": "musicinfo",
+            }
+            try:
+                page = _query(page_params)
+            except MusicError as e:
+                print(f"music: unfiltered fallback page (offset={offset}) failed: {e}")
+                continue
+
+            for t in page:
+                info = t.get("musicinfo") or {}
+                vocal_flag = info.get("vocalinstrumental")
+                if vocal_flag == "vocal":
+                    continue
+                tag_info = info.get("tags") or {}
+                words = {
+                    str(w).lower()
+                    for w in (tag_info.get("genres") or []) + (tag_info.get("vartags") or [])
+                }
+                score = (10 if vocal_flag == "instrumental" else 0) + len(words & wanted)
+                scored.append((score, t))
+
+            usable_now = sum(1 for s, _ in scored if s >= 10)
+            if usable_now >= FALLBACK_ENOUGH_CANDIDATES:
+                break
+
+        print(f"music: unfiltered fallback collected {len(scored)} non-vocal candidate(s).")
+
+        for score in sorted({s for s, _ in scored}, reverse=True):
+            group = [t for s, t in scored if s == score]
+            choice = _select(group)
+            if choice:
+                print(f"music: unfiltered fallback picked track {choice.get('id')} (score {score}).")
+                return choice
         return None
 
     # Progressively looser search tiers. Each tier is tried in order and the
@@ -226,10 +381,33 @@ def fetch_and_download_background_track(
         if selected_track:
             break
 
+    # Final tier: plain unfiltered listing, filtered locally.
+    if not selected_track:
+        fallback_label = "unfiltered listing, filtered locally"
+        print(f"music: all filtered tiers failed, trying [{fallback_label}].")
+        try:
+            selected_track = _unfiltered_fallback()
+        except MusicError as e:
+            print(f"music: tier [{fallback_label}] failed: {e}")
+            tier_log.append(f"[{fallback_label}] error: {e}")
+        else:
+            tier_log.append(
+                f"[{fallback_label}] ok" if selected_track
+                else f"[{fallback_label}] nothing usable"
+            )
+
+    # Absolute last resort: the bundled local track. Skips the Jamendo
+    # download step entirely since the file is already on disk.
+    if not selected_track:
+        local_result = _use_local_fallback(output_path)
+        if local_result:
+            return local_result
+        tier_log.append(f"[local fallback '{LOCAL_FALLBACK_STEM}'] unavailable")
+
     if not selected_track:
         raise MusicError(
-            f"No Jamendo track >= {MIN_LOOPABLE_DURATION}s found after "
-            f"{len(tiers)} search tiers. Details: " + " | ".join(tier_log)
+            f"No usable background track found after {len(tiers) + 2} tiers "
+            f"(Jamendo min {MIN_LOOPABLE_DURATION}s). Details: " + " | ".join(tier_log)
         )
 
     download_url = selected_track.get("audiodownload") or selected_track.get("audio")

@@ -31,3 +31,7 @@ usage_dashboard.html
 #AI Agent
 .agents/
 skills-lock.json
+
+# Bundled fallback music (must be committed)
+!assets/music/
+!assets/music/*
