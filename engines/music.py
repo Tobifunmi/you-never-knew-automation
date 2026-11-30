@@ -80,10 +80,20 @@ MUSIC_BLOCKLIST_PATH = Path("database/music_blocklist.json")
 
 
 def _find_local_fallback() -> Path | None:
-    """Returns the bundled fallback track's path, or None if it isn't there."""
-    for ext in LOCAL_FALLBACK_EXTS:
-        candidate = LOCAL_FALLBACK_DIR / f"{LOCAL_FALLBACK_STEM}{ext}"
-        if candidate.exists():
+    """
+    Returns the bundled fallback track's path, or None if it isn't there.
+    Matching is case-insensitive on both name and extension: Linux (the
+    GitHub runner) is case-sensitive, so "BGM.MP3" would not match "BGM.mp3"
+    with a plain exists() check, even though it works on Windows.
+    """
+    if not LOCAL_FALLBACK_DIR.is_dir():
+        return None
+    for candidate in sorted(LOCAL_FALLBACK_DIR.iterdir()):
+        if (
+            candidate.is_file()
+            and candidate.stem.lower() == LOCAL_FALLBACK_STEM.lower()
+            and candidate.suffix.lower() in LOCAL_FALLBACK_EXTS
+        ):
             return candidate
     return None
 
