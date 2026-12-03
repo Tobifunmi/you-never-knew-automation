@@ -2402,7 +2402,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:843407",
       "music_track_name": "the end of the innocence",
-      "live_published_at": "2026-11-30T23:00:24Z"
+      "live_published_at": "2026-11-30T23:00:24Z",
+      "performance": {
+        "views": 18,
+        "likes": 0,
+        "comments": 0,
+        "averageViewPercentage": 96.69,
+        "estimatedMinutesWatched": 19
+      },
+      "performance_captured_at": "2026-12-02T23:03:06.310575+00:00"
     },
     {
       "fact_number": 273,
@@ -2435,7 +2443,8 @@
       "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_274_great_blue_hole/narration.wav",
       "related_video_id": null,
       "music_track_id": "jamendo:35054",
-      "music_track_name": "Fermarsi a riflettere"
+      "music_track_name": "Fermarsi a riflettere",
+      "live_published_at": "2026-12-02T23:00:03Z"
     },
     {
       "fact_number": 275,
