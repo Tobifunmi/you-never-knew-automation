@@ -2477,7 +2477,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:7396",
       "music_track_name": "Pagan autumn",
-      "live_published_at": "2026-12-03T23:00:28Z"
+      "live_published_at": "2026-12-03T23:00:28Z",
+      "performance": {
+        "views": 112,
+        "likes": 5,
+        "comments": 0,
+        "averageViewPercentage": 61.62,
+        "estimatedMinutesWatched": 110
+      },
+      "performance_captured_at": "2026-12-05T23:02:31.328703+00:00"
     },
     {
       "fact_number": 276,
@@ -2510,7 +2518,8 @@
       "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_277_crown_shyness/narration.wav",
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
-      "music_track_name": "Slow"
+      "music_track_name": "Slow",
+      "live_published_at": "2026-12-05T23:00:05Z"
     },
     {
       "fact_number": 278,
@@ -2527,6 +2536,22 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
       "music_track_name": "Slow"
+    },
+    {
+      "fact_number": 279,
+      "topic": "Grand Prismatic Spring",
+      "state": "playlist_added",
+      "youtube_id": "aIrmDJD4iwY",
+      "playlist_id": "PLEHAlD_hPg1c",
+      "title": "Fact 279: 5 Facts You Didn't Know About Grand Prismatic Spring",
+      "category": "Everyday Objects Facts",
+      "published_at": "2026-12-05T23:10:42.376592+00:00",
+      "scheduled_publish_at": "2026-12-07T23:00:00Z",
+      "narration_duration_seconds": 113.15,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_279_grand_prismatic_spring/narration.wav",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1195819",
+      "music_track_name": "The crossroads of change"
     }
   ],
   "next_fact_number": 191
