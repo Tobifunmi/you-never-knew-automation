@@ -2552,7 +2552,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
       "music_track_name": "Slow",
-      "live_published_at": "2026-12-06T23:00:40Z"
+      "live_published_at": "2026-12-06T23:00:40Z",
+      "performance": {
+        "views": 46,
+        "likes": 2,
+        "comments": 0,
+        "averageViewPercentage": 93.64,
+        "estimatedMinutesWatched": 55
+      },
+      "performance_captured_at": "2026-12-08T23:02:29.367549+00:00"
     },
     {
       "fact_number": 279,
@@ -2585,7 +2593,8 @@
       "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_280_fairy_circles/narration.wav",
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
-      "music_track_name": "Slow"
+      "music_track_name": "Slow",
+      "live_published_at": "2026-12-08T23:00:17Z"
     },
     {
       "fact_number": 281,
@@ -2602,6 +2611,22 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
       "music_track_name": "Swansong"
+    },
+    {
+      "fact_number": 282,
+      "topic": "Beavers",
+      "state": "playlist_added",
+      "youtube_id": "4AfnoPQXFh8",
+      "playlist_id": "PLUA2Lnfg4FRI",
+      "title": "Fact 282: 5 Facts You Didn't Know About Beavers",
+      "category": "Amazing Facts",
+      "published_at": "2026-12-08T23:10:47.795445+00:00",
+      "scheduled_publish_at": "2026-12-10T23:00:00Z",
+      "narration_duration_seconds": 95.25,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_282_beavers/narration.wav",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1568720",
+      "music_track_name": "Entering"
     }
   ],
   "next_fact_number": 191
