@@ -30,7 +30,7 @@
     "always_include": [
       "am_adam"
     ],
-    "avoid_repeat_last": 2,
+    "avoid_repeat_last": 5,
     "fallback_voice": "am_adam"
   }
 }
