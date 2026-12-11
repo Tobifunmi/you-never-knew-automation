@@ -16,5 +16,18 @@
   },
   "description": {
     "template": "{intro}\\n\\nIn this video, discover 5 fascinating facts about {topic} that will completely change the way you look at {topic_lower} forever!\\n\\nSubscribe to You Never Knew for more incredible facts, and share in the comments: Which {topic} fact amazed you the most?\\n\\n{hashtags}"
+  },
+  "narration_voice": {
+    "accents": [
+      "american",
+      "british"
+    ],
+    "genders": [
+      "female",
+      "male"
+    ],
+    "min_grade": "C",
+    "avoid_repeat_last": 2,
+    "fallback_voice": "am_adam"
   }
 }

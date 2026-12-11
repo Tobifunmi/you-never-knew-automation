@@ -161,7 +161,7 @@ def run_pipeline(script_path: str | None = None, production: bool = False):
         current_stage = "Stage C: Generating narration (Kokoro)"
         print(f"== {current_stage} ==")
         narration = generate_narration(script, str(work_dir / "narration.wav"))
-        print(f"Narration: {narration['duration_seconds']}s, {narration['character_count']} chars")
+        print(f"Narration: {narration['duration_seconds']}s, {narration['character_count']} chars, voice {narration['voice']}")
 
         # --- Word timestamps + timeline ---
         current_stage = "Transcribing narration for word timestamps (Whisper)"
@@ -295,6 +295,7 @@ def run_pipeline(script_path: str | None = None, production: bool = False):
             scheduled_publish_at=publish_at,  # None unless scheduling_enabled; read back by scheduling.py next run
             narration_duration_seconds=narration["duration_seconds"],
             narration_path=narration["path"],
+            narration_voice=narration["voice"],
             related_video_id=None,  # reserved for future Related Video work, not yet automated
             music_track_id=music_result["track_id"],
             music_track_name=music_result["track_name"],
@@ -327,6 +328,7 @@ def run_pipeline(script_path: str | None = None, production: bool = False):
                     published_at=published_at,
                     narration_duration_seconds=narration["duration_seconds"],
                     narration_path=narration["path"],
+                    narration_voice=narration["voice"],
                     related_video_id=None,
                     music_track_id=music_result["track_id"],
                     music_track_name=music_result["track_name"],

@@ -19,6 +19,7 @@ Monitor Credit Usage Here - https://you-never-knew.netlify.app/
 |---|---|
 | YouTube publisher (OAuth, upload, scheduling, playlists, DB recording) | ✅ Done |
 | Narration (Kokoro-82M, local/offline, no API key or char cap) | ✅ Done |
+| Narration voice rotation (random per video from a rules-filtered American + British pool, `am_adam` fallback) | ✅ Patched 11 Dec — not yet exercised by a live run |
 | Footage (Pixabay → Pexels waterfall, relevance-checked, variety-enforced) | ✅ Done |
 | Captions (local Whisper, burned-in ASS) | ✅ Done |
 | Render (FFmpeg, 1080×1920) | ✅ Done |
@@ -602,7 +603,16 @@ you-never-knew-automation/
 │   │                             logs a self-tracked "videos narrated"
 │   │                             count (no credit spent, so success-only);
 │   │                             requires the espeak-ng SYSTEM package
-│   │                             (see Requirements below)
+│   │                             (see Requirements below). Picks ONE
+│   │                             voice per video at random (seeded by
+│   │                             fact_number) from assets/kokoro_voices.json
+│   │                             filtered by config.json "narration_voice"
+│   │                             (accents, genders, min_grade,
+│   │                             avoid_repeat_last); falls back to
+│   │                             fallback_voice (am_adam) if the pool is
+│   │                             empty or the picked voice fails. Voice is
+│   │                             saved to videos.json as narration_voice.
+│   │                             KOKORO_VOICE_ID env var forces one voice.
 │   ├── elevenlabs.py          — narration (TTS), PREVIOUS engine, no
 │   │                             longer imported by main.py or checked
 │   │                             by the dashboard, kept as an easy

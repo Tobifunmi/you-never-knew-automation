@@ -1,0 +1,201 @@
+{
+  "_source": "Overall Grade column of hexgrad/Kokoro-82M VOICES.md (https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md), copied Dec 2026. English voices only. Grades estimate training-data quality/quantity, not how a voice will sound to you - audition with test_voices.py.",
+  "voices": [
+    {
+      "id": "af_heart",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "female",
+      "grade": "A"
+    },
+    {
+      "id": "af_alloy",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "female",
+      "grade": "C"
+    },
+    {
+      "id": "af_aoede",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "female",
+      "grade": "C+"
+    },
+    {
+      "id": "af_bella",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "female",
+      "grade": "A-"
+    },
+    {
+      "id": "af_jessica",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "female",
+      "grade": "D"
+    },
+    {
+      "id": "af_kore",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "female",
+      "grade": "C+"
+    },
+    {
+      "id": "af_nicole",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "female",
+      "grade": "B-"
+    },
+    {
+      "id": "af_nova",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "female",
+      "grade": "C"
+    },
+    {
+      "id": "af_river",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "female",
+      "grade": "D"
+    },
+    {
+      "id": "af_sarah",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "female",
+      "grade": "C+"
+    },
+    {
+      "id": "af_sky",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "female",
+      "grade": "C-"
+    },
+    {
+      "id": "am_adam",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "male",
+      "grade": "F+"
+    },
+    {
+      "id": "am_echo",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "male",
+      "grade": "D"
+    },
+    {
+      "id": "am_eric",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "male",
+      "grade": "D"
+    },
+    {
+      "id": "am_fenrir",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "male",
+      "grade": "C+"
+    },
+    {
+      "id": "am_liam",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "male",
+      "grade": "D"
+    },
+    {
+      "id": "am_michael",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "male",
+      "grade": "C+"
+    },
+    {
+      "id": "am_onyx",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "male",
+      "grade": "D"
+    },
+    {
+      "id": "am_puck",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "male",
+      "grade": "C+"
+    },
+    {
+      "id": "am_santa",
+      "accent": "american",
+      "lang_code": "a",
+      "gender": "male",
+      "grade": "D-"
+    },
+    {
+      "id": "bf_alice",
+      "accent": "british",
+      "lang_code": "b",
+      "gender": "female",
+      "grade": "D"
+    },
+    {
+      "id": "bf_emma",
+      "accent": "british",
+      "lang_code": "b",
+      "gender": "female",
+      "grade": "B-"
+    },
+    {
+      "id": "bf_isabella",
+      "accent": "british",
+      "lang_code": "b",
+      "gender": "female",
+      "grade": "C"
+    },
+    {
+      "id": "bf_lily",
+      "accent": "british",
+      "lang_code": "b",
+      "gender": "female",
+      "grade": "D"
+    },
+    {
+      "id": "bm_daniel",
+      "accent": "british",
+      "lang_code": "b",
+      "gender": "male",
+      "grade": "D"
+    },
+    {
+      "id": "bm_fable",
+      "accent": "british",
+      "lang_code": "b",
+      "gender": "male",
+      "grade": "C"
+    },
+    {
+      "id": "bm_george",
+      "accent": "british",
+      "lang_code": "b",
+      "gender": "male",
+      "grade": "C"
+    },
+    {
+      "id": "bm_lewis",
+      "accent": "british",
+      "lang_code": "b",
+      "gender": "male",
+      "grade": "D+"
+    }
+  ]
+}
