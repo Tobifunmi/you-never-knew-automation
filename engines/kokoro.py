@@ -64,8 +64,8 @@ VIDEOS_DB_PATH = ROOT / "database" / "videos.json"
 # FALLBACK_VOICE ("am_adam" — the original single voice) is used when:
 #   - no voice passes the rules, or the table/config can't be read, or
 #   - generation with the picked voice raises (retried once with it).
-# am_adam is graded F+ in VOICES.md, so it never enters the random pool
-# under any sensible min_grade — it is purely the safety net.
+# am_adam is graded F+ in VOICES.md, so it would never pass min_grade on
+# its own — it's kept in the random pool via "always_include" in config.json.
 #
 # KOKORO_VOICE_ID (env var) still works as a hard override: if set, the
 # random picker is skipped entirely. Handy for auditioning one voice.
@@ -137,16 +137,25 @@ def _grade_rank(grade: str) -> int:
 
 
 def eligible_voices(rules: dict, voices: list[dict]) -> list[dict]:
-    """Every voice passing the accent/gender/grade rules (ignores repeats)."""
+    """Voices passing the accent/gender/grade rules, plus any "always_include" voices (ignores repeats)."""
     accents = {a.lower() for a in rules.get("accents", ["american"])}
     genders = {g.lower() for g in rules.get("genders", ["female", "male"])}
     min_rank = _grade_rank(rules.get("min_grade", "C"))
-    return [
+    pool = [
         v for v in voices
         if v["accent"] in accents
         and v["gender"] in genders
         and _grade_rank(v["grade"]) >= min_rank
     ]
+    # "always_include" voices join the pool regardless of the accent/
+    # gender/grade rules (e.g. am_adam, the channel's original voice).
+    pool_ids = {v["id"] for v in pool}
+    for voice_id in rules.get("always_include", []):
+        match = next((v for v in voices if v["id"] == voice_id), None)
+        if match and voice_id not in pool_ids:
+            pool.append(match)
+            pool_ids.add(voice_id)
+    return pool
 
 
 def pick_voice(fact_number, rules: dict | None = None, voices: list[dict] | None = None,

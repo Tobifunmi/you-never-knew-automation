@@ -19,7 +19,7 @@ Monitor Credit Usage Here - https://you-never-knew.netlify.app/
 |---|---|
 | YouTube publisher (OAuth, upload, scheduling, playlists, DB recording) | ✅ Done |
 | Narration (Kokoro-82M, local/offline, no API key or char cap) | ✅ Done |
-| Narration voice rotation (random per video from a rules-filtered American + British pool, `am_adam` fallback) | ✅ Patched 11 Dec — not yet exercised by a live run |
+| Narration voice rotation (random per video from a rules-filtered American + British pool plus `am_adam`, `am_adam` also the fallback) | ✅ Patched 11 Dec — not yet exercised by a live run |
 | Footage (Pixabay → Pexels waterfall, relevance-checked, variety-enforced) | ✅ Done |
 | Captions (local Whisper, burned-in ASS) | ✅ Done |
 | Render (FFmpeg, 1080×1920) | ✅ Done |
@@ -608,7 +608,8 @@ you-never-knew-automation/
 │   │                             fact_number) from assets/kokoro_voices.json
 │   │                             filtered by config.json "narration_voice"
 │   │                             (accents, genders, min_grade,
-│   │                             avoid_repeat_last); falls back to
+│   │                             avoid_repeat_last, always_include —
+│   │                             am_adam is always in the pool); falls back to
 │   │                             fallback_voice (am_adam) if the pool is
 │   │                             empty or the picked voice fails. Voice is
 │   │                             saved to videos.json as narration_voice.

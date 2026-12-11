@@ -27,6 +27,9 @@
       "male"
     ],
     "min_grade": "C",
+    "always_include": [
+      "am_adam"
+    ],
     "avoid_repeat_last": 2,
     "fallback_voice": "am_adam"
   }
