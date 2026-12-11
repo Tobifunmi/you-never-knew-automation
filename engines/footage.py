@@ -14,8 +14,20 @@ PEXELS_SEARCH_URL = "https://api.pexels.com/videos/search"
 PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY")
 PIXABAY_SEARCH_URL = "https://pixabay.com/api/videos/"
 
+COVERR_API_KEY = os.getenv("COVERR_API_KEY")
+COVERR_SEARCH_URL = "https://api.coverr.co/videos"
+COVERR_HOURLY_LIMIT = 50          # Coverr's per-key limit
+COVERR_RUN_BUDGET = 30            # self-imposed cap per pipeline run, leaves headroom
+_coverr_calls_this_run = 0
+
 TARGET_WIDTH = 1080
 TARGET_HEIGHT = 1920
+
+# Horizontal clips are only usable if, after a centre-crop to 9:16, they
+# still have at least TARGET_HEIGHT pixels of height (i.e. no upscaling).
+# In practice that means 4K landscape (2160p) only; 1080p landscape would
+# be stretched 1.78x and look soft.
+MIN_HORIZONTAL_HEIGHT = TARGET_HEIGHT
 
 # Expanded stopwords list to aggressively strip cinematic descriptors
 STOPWORDS = {
@@ -224,6 +236,103 @@ def _download_from_pixabay(
 
 
 # ---------------------------------------------------------------------------
+# Coverr
+# ---------------------------------------------------------------------------
+
+def _is_coverr_ai_generated(hit: dict) -> bool:
+    """
+    Defence in depth: the request already excludes AI clips server-side
+    (filter=-is_ai_generated:true), but also reject anything that carries an
+    AI flag on the record or an AI marker in its text/tags, in case the
+    server-side flag is missing or wrong on a clip.
+    """
+    if hit.get("is_ai_generated") or hit.get("ai"):
+        return True
+    text = " ".join([
+        hit.get("title", "") or "",
+        hit.get("description", "") or "",
+        " ".join(hit.get("tags", []) or []),
+    ]).lower()
+    return any(marker in text for marker in AI_TAG_MARKERS)
+
+
+def search_coverr(query: str, per_page: int = 10, fact_number: int | None = None) -> list:
+    """
+    Search Coverr's free library. Unlike Pexels/Pixabay this NEVER raises:
+    Coverr is a bonus source (50 req/hour), so a 429 or outage must not
+    break the waterfall. Returns hits sorted so that vertical clips come
+    first, then horizontal clips whose height is high enough to centre-crop
+    to 9:16 without upscaling.
+    """
+    global _coverr_calls_this_run
+    if not COVERR_API_KEY or _coverr_calls_this_run >= COVERR_RUN_BUDGET:
+        return []
+
+    params = {
+        "query": query,
+        "page_size": per_page,
+        "urls": "true",
+        "filter": "is_premium:false,-is_ai_generated:true",
+    }
+    headers = {"x-api-key": COVERR_API_KEY}
+    try:
+        response = requests.get(COVERR_SEARCH_URL, headers=headers, params=params, timeout=30)
+    except requests.RequestException:
+        return []
+    _coverr_calls_this_run += 1
+    usage_tracker.log_call("coverr", fact_number=fact_number)
+    if response.status_code != 200:
+        return []
+
+    usable = []
+    for hit in response.json().get("hits", []):
+        if _is_coverr_ai_generated(hit):
+            continue
+        if hit.get("is_vertical"):
+            usable.append((0, hit))
+        elif (hit.get("max_height") or 0) >= MIN_HORIZONTAL_HEIGHT:
+            usable.append((1, hit))
+    usable.sort(key=lambda t: t[0])
+    return [h for _, h in usable]
+
+
+def _download_from_coverr(
+    query: str, exclude_ids: set, out_path: Path, relevance_terms: set = None, fact_number: int | None = None
+) -> dict | None:
+    for hit in search_coverr(query, fact_number=fact_number):
+        namespaced_id = f"coverr:{hit.get('id')}"
+        if namespaced_id in exclude_ids:
+            continue
+        if relevance_terms:
+            text = " ".join([hit.get("title", ""), hit.get("description", ""), " ".join(hit.get("tags", []))])
+            if not _is_relevant(text, relevance_terms):
+                continue
+        url = (hit.get("urls") or {}).get("mp4")
+        if not url:
+            continue
+        try:
+            video_response = requests.get(url, timeout=120)
+        except requests.RequestException:
+            continue
+        if video_response.status_code != 200:
+            continue
+
+        with open(out_path, "wb") as f:
+            f.write(video_response.content)
+
+        return {
+            "source": "coverr",
+            "query": query,
+            "path": str(out_path),
+            "source_video_id": namespaced_id,
+            "source_url": f"https://coverr.co/videos/{hit.get('id')}",
+            "width": hit.get("max_width"),
+            "height": hit.get("max_height"),
+        }
+    return None
+
+
+# ---------------------------------------------------------------------------
 # Waterfall: Pixabay (specific) -> Pexels (specific) -> Fallbacks
 # ---------------------------------------------------------------------------
 
@@ -238,6 +347,7 @@ def download_footage_for_prompt(
     Cascade download strategy with clean keywords and layered fallbacks:
       1. Pixabay with cleaned query from prompt (topic relevance checked)
       2. Pexels with cleaned query from prompt (topic relevance checked)
+      2b. Coverr with cleaned query (vertical, or 4K landscape cropped to 9:16)
       3. Pixabay with broad topic fallback query (no strict relevance check)
       4. Pexels with broad topic fallback query (no strict relevance check)
       5. Generic fallback ("nature landscape") to guarantee run completion
@@ -263,6 +373,11 @@ def download_footage_for_prompt(
     if result:
         return result
 
+    # Step 2b: Specific query on Coverr (vertical, or 4K landscape cropped to 9:16)
+    result = _download_from_coverr(query, exclude_ids, output_path, relevance_terms, fact_number=video_id)
+    if result:
+        return result
+
     # Step 3 & 4: Fallback to topic query (dropping strict relevance check)
     if topic_fallback_query:
         result = _download_from_pixabay(
@@ -272,6 +387,14 @@ def download_footage_for_prompt(
             return result
 
         result = _download_from_pexels(
+            topic_fallback_query, exclude_ids, output_path, relevance_terms=None, fact_number=video_id
+        )
+        if result:
+            return result
+
+    # Step 4b: Coverr with the broad topic query
+    if topic_fallback_query:
+        result = _download_from_coverr(
             topic_fallback_query, exclude_ids, output_path, relevance_terms=None, fact_number=video_id
         )
         if result:

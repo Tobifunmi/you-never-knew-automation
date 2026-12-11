@@ -446,7 +446,7 @@ next run.
   just means an "unverified app" warning screen appears on manual re-auth
   (click "Advanced" → "Go to [app name] (unsafe)" to proceed) — expected
   and harmless here, not worth pursuing full verification (CASA) for.
-- API keys: `PEXELS_API_KEY`, `PIXABAY_API_KEY`, `JAMENDO_CLIENT_ID`,
+- API keys: `PEXELS_API_KEY`, `PIXABAY_API_KEY`, `COVERR_API_KEY` (optional, 50 req/hour), `JAMENDO_CLIENT_ID`,
   `GEMINI_API_KEY` (`ELEVENLABS_API_KEY`/`ELEVENLABS_VOICE_ID` no longer
   required — kept as GitHub Secrets harmlessly, but unused since the
   Kokoro swap)
