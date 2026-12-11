@@ -2627,7 +2627,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
       "music_track_name": "Swansong",
-      "live_published_at": "2026-12-09T23:00:30Z"
+      "live_published_at": "2026-12-09T23:00:30Z",
+      "performance": {
+        "views": 25,
+        "likes": 2,
+        "comments": 0,
+        "averageViewPercentage": 56.99999999999999,
+        "estimatedMinutesWatched": 19
+      },
+      "performance_captured_at": "2026-12-11T23:02:23.063571+00:00"
     },
     {
       "fact_number": 282,
@@ -2660,7 +2668,8 @@
       "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_283_tumbleweeds/narration.wav",
       "related_video_id": null,
       "music_track_id": "jamendo:843407",
-      "music_track_name": "the end of the innocence"
+      "music_track_name": "the end of the innocence",
+      "live_published_at": "2026-12-11T23:00:31Z"
     },
     {
       "fact_number": 284,
@@ -2674,6 +2683,23 @@
       "scheduled_publish_at": "2026-12-12T23:00:00Z",
       "narration_duration_seconds": 117.25,
       "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_284_starling_murmurations/narration.wav",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1439448",
+      "music_track_name": "Swansong"
+    },
+    {
+      "fact_number": 285,
+      "topic": "Lyrebirds",
+      "state": "playlist_added",
+      "youtube_id": "PTXWOmE24X4",
+      "playlist_id": "PLOOM2rEPGwC0",
+      "title": "Fact 285: 5 Facts You Didn't Know About Lyrebirds",
+      "category": "Nature Facts",
+      "published_at": "2026-12-11T23:07:57.926413+00:00",
+      "scheduled_publish_at": "2026-12-13T23:00:00Z",
+      "narration_duration_seconds": 114.33,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_285_lyrebirds/narration.wav",
+      "narration_voice": "am_michael",
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
       "music_track_name": "Swansong"
