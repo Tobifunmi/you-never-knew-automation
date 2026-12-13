@@ -2677,7 +2677,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:843407",
       "music_track_name": "the end of the innocence",
-      "live_published_at": "2026-12-11T23:00:31Z"
+      "live_published_at": "2026-12-11T23:00:31Z",
+      "performance": {
+        "views": 94,
+        "likes": 4,
+        "comments": 0,
+        "averageViewPercentage": 157.29,
+        "estimatedMinutesWatched": 156
+      },
+      "performance_captured_at": "2026-12-13T23:02:38.716502+00:00"
     },
     {
       "fact_number": 284,
@@ -2711,7 +2719,8 @@
       "narration_voice": "am_michael",
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
-      "music_track_name": "Swansong"
+      "music_track_name": "Swansong",
+      "live_published_at": "2026-12-13T23:00:05Z"
     },
     {
       "fact_number": 286,
@@ -2729,6 +2738,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
       "music_track_name": "Slow"
+    },
+    {
+      "fact_number": 287,
+      "topic": "Petrified Wood",
+      "state": "playlist_added",
+      "youtube_id": "Np8JSIYTlyo",
+      "playlist_id": "PLUA2Lnfg4FRI",
+      "title": "Fact 287: 5 Facts You Didn't Know About Petrified Wood",
+      "category": "Amazing Facts",
+      "published_at": "2026-12-13T23:09:25.338449+00:00",
+      "scheduled_publish_at": "2026-12-15T23:00:00Z",
+      "narration_duration_seconds": 115.28,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_287_petrified_wood/narration.wav",
+      "narration_voice": "am_puck",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1439448",
+      "music_track_name": "Swansong"
     }
   ],
   "next_fact_number": 191
