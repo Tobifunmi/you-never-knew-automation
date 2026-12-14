@@ -2702,7 +2702,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
       "music_track_name": "Swansong",
-      "live_published_at": "2026-12-12T23:00:11Z"
+      "live_published_at": "2026-12-12T23:00:11Z",
+      "performance": {
+        "views": 1215,
+        "likes": 65,
+        "comments": 2,
+        "averageViewPercentage": 62.59,
+        "estimatedMinutesWatched": 1035
+      },
+      "performance_captured_at": "2026-12-14T23:02:52.048782+00:00"
     },
     {
       "fact_number": 285,
@@ -2737,7 +2745,8 @@
       "narration_voice": "af_sarah",
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
-      "music_track_name": "Slow"
+      "music_track_name": "Slow",
+      "live_published_at": "2026-12-14T23:00:13Z"
     },
     {
       "fact_number": 287,
@@ -2755,6 +2764,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
       "music_track_name": "Swansong"
+    },
+    {
+      "fact_number": 288,
+      "topic": "Mantis Shrimp",
+      "state": "playlist_added",
+      "youtube_id": "ykL5wPXKP9E",
+      "playlist_id": "PLOOM2rEPGwC0",
+      "title": "Fact 288: 5 Facts You Didn't Know About Mantis Shrimp",
+      "category": "Nature Facts",
+      "published_at": "2026-12-14T23:08:37.331555+00:00",
+      "scheduled_publish_at": "2026-12-16T23:00:00Z",
+      "narration_duration_seconds": 116.38,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_288_mantis_shrimp/narration.wav",
+      "narration_voice": "af_kore",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1576193",
+      "music_track_name": "Slow"
     }
   ],
   "next_fact_number": 191
