@@ -2728,7 +2728,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
       "music_track_name": "Swansong",
-      "live_published_at": "2026-12-13T23:00:05Z"
+      "live_published_at": "2026-12-13T23:00:05Z",
+      "performance": {
+        "views": 126,
+        "likes": 7,
+        "comments": 0,
+        "averageViewPercentage": 59.13,
+        "estimatedMinutesWatched": 103
+      },
+      "performance_captured_at": "2026-12-15T23:02:14.726749+00:00"
     },
     {
       "fact_number": 286,
@@ -2763,7 +2771,8 @@
       "narration_voice": "am_puck",
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
-      "music_track_name": "Swansong"
+      "music_track_name": "Swansong",
+      "live_published_at": "2026-12-15T23:00:04Z"
     },
     {
       "fact_number": 288,
@@ -2781,6 +2790,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
       "music_track_name": "Slow"
+    },
+    {
+      "fact_number": 289,
+      "topic": "Sargasso Sea",
+      "state": "playlist_added",
+      "youtube_id": "QUIZfsPcquo",
+      "playlist_id": "PLOOM2rEPGwC0",
+      "title": "Fact 289: 5 Facts You Didn't Know About Sargasso Sea",
+      "category": "Nature Facts",
+      "published_at": "2026-12-15T23:06:57.192312+00:00",
+      "scheduled_publish_at": "2026-12-17T23:00:00Z",
+      "narration_duration_seconds": 143.1,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_289_sargasso_sea/narration.wav",
+      "narration_voice": "af_nicole",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1130139",
+      "music_track_name": "Decay III"
     }
   ],
   "next_fact_number": 191
