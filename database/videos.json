@@ -2780,7 +2780,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
       "music_track_name": "Swansong",
-      "live_published_at": "2026-12-15T23:00:04Z"
+      "live_published_at": "2026-12-15T23:00:04Z",
+      "performance": {
+        "views": 1026,
+        "likes": 26,
+        "comments": 1,
+        "averageViewPercentage": 53.28000000000001,
+        "estimatedMinutesWatched": 613
+      },
+      "performance_captured_at": "2026-12-17T23:02:57.078038+00:00"
     },
     {
       "fact_number": 288,
@@ -2815,7 +2823,8 @@
       "narration_voice": "af_nicole",
       "related_video_id": null,
       "music_track_id": "jamendo:1130139",
-      "music_track_name": "Decay III"
+      "music_track_name": "Decay III",
+      "live_published_at": "2026-12-17T23:00:37Z"
     },
     {
       "fact_number": 290,
