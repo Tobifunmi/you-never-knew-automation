@@ -2842,6 +2842,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
       "music_track_name": "Slow"
+    },
+    {
+      "fact_number": 291,
+      "topic": "Nudibranchs",
+      "state": "playlist_added",
+      "youtube_id": "SfoCWlnAiSQ",
+      "playlist_id": "PLOOM2rEPGwC0",
+      "title": "Fact 291: 5 Facts You Didn't Know About Nudibranchs",
+      "category": "Nature Facts",
+      "published_at": "2026-12-18T04:07:00.539281+00:00",
+      "scheduled_publish_at": "2026-12-19T23:00:00Z",
+      "narration_duration_seconds": 113.8,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_291_nudibranchs/narration.wav",
+      "narration_voice": "am_adam",
+      "related_video_id": null,
+      "music_track_id": "jamendo:843407",
+      "music_track_name": "the end of the innocence"
     }
   ],
   "next_fact_number": 191
