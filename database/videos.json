@@ -2806,7 +2806,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
       "music_track_name": "Slow",
-      "live_published_at": "2026-12-16T23:00:21Z"
+      "live_published_at": "2026-12-16T23:00:21Z",
+      "performance": {
+        "views": 14,
+        "likes": 0,
+        "comments": 0,
+        "averageViewPercentage": 15.9,
+        "estimatedMinutesWatched": 2
+      },
+      "performance_captured_at": "2026-12-18T23:02:49.728419+00:00"
     },
     {
       "fact_number": 289,
@@ -2841,7 +2849,8 @@
       "narration_voice": "bm_fable",
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
-      "music_track_name": "Slow"
+      "music_track_name": "Slow",
+      "live_published_at": "2026-12-18T23:00:22Z"
     },
     {
       "fact_number": 291,
@@ -2859,6 +2868,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:843407",
       "music_track_name": "the end of the innocence"
+    },
+    {
+      "fact_number": 292,
+      "topic": "Peat Bogs",
+      "state": "playlist_added",
+      "youtube_id": "8Ya_egIn5Qs",
+      "playlist_id": "PLUA2Lnfg4FRI",
+      "title": "Fact 292: 5 Facts You Didn't Know About Peat Bogs",
+      "category": "Amazing Facts",
+      "published_at": "2026-12-18T23:09:10.162436+00:00",
+      "scheduled_publish_at": "2026-12-20T23:00:00Z",
+      "narration_duration_seconds": 85.97,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_292_peat_bogs/narration.wav",
+      "narration_voice": "af_aoede",
+      "related_video_id": null,
+      "music_track_id": "jamendo:382590",
+      "music_track_name": "Tears (Ambient)"
     }
   ],
   "next_fact_number": 191
