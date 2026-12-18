@@ -31,6 +31,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Remove unused spaCy transformer plugins
+        # Narration only uses the small en_core_web_sm model (no trf), but
+        # spaCy imports every installed entry point on load. These two
+        # packages run @torch.jit.script at import time and break whenever a
+        # torch release changes behaviour (17 Dec 2026, fact 291). Nothing
+        # in this project needs them, so remove them.
+        run: pip uninstall -y spacy-curated-transformers curated-transformers
+
+      - name: Pre-flight - Kokoro text pipeline loads
+        # Fail in ~10s here instead of after Gemini topic/script calls have
+        # already spent free-tier quota. model=False skips the 327MB weights.
+        run: |
+          python -c "from kokoro import KPipeline; KPipeline(lang_code='a', model=False); KPipeline(lang_code='b', model=False); print('Kokoro G2P OK')"
+
       - name: Cache Kokoro model weights
         # Kokoro downloads ~327MB from Hugging Face on first use each
         # run; without caching, that download repeats every single
