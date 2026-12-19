@@ -2832,7 +2832,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1130139",
       "music_track_name": "Decay III",
-      "live_published_at": "2026-12-17T23:00:37Z"
+      "live_published_at": "2026-12-17T23:00:37Z",
+      "performance": {
+        "views": 260,
+        "likes": 10,
+        "comments": 0,
+        "averageViewPercentage": 88.9,
+        "estimatedMinutesWatched": 387
+      },
+      "performance_captured_at": "2026-12-19T23:02:37.525635+00:00"
     },
     {
       "fact_number": 290,
@@ -2867,7 +2875,8 @@
       "narration_voice": "am_adam",
       "related_video_id": null,
       "music_track_id": "jamendo:843407",
-      "music_track_name": "the end of the innocence"
+      "music_track_name": "the end of the innocence",
+      "live_published_at": "2026-12-19T23:00:20Z"
     },
     {
       "fact_number": 292,
@@ -2885,6 +2894,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:382590",
       "music_track_name": "Tears (Ambient)"
+    },
+    {
+      "fact_number": 293,
+      "topic": "Dragon's Blood Trees",
+      "state": "playlist_added",
+      "youtube_id": "klNQQix1-UU",
+      "playlist_id": "PLOOM2rEPGwC0",
+      "title": "Fact 293: 5 Facts You Didn't Know About Dragon's Blood Trees",
+      "category": "Nature Facts",
+      "published_at": "2026-12-19T23:11:02.823373+00:00",
+      "scheduled_publish_at": "2026-12-21T23:00:00Z",
+      "narration_duration_seconds": 109.83,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_293_dragons_blood_trees/narration.wav",
+      "narration_voice": "am_puck",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1639803",
+      "music_track_name": "After being indestructible"
     }
   ],
   "next_fact_number": 191
