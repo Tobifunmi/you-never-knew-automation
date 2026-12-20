@@ -2858,7 +2858,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
       "music_track_name": "Slow",
-      "live_published_at": "2026-12-18T23:00:22Z"
+      "live_published_at": "2026-12-18T23:00:22Z",
+      "performance": {
+        "views": 46,
+        "likes": 0,
+        "comments": 0,
+        "averageViewPercentage": 59.489999999999995,
+        "estimatedMinutesWatched": 30
+      },
+      "performance_captured_at": "2026-12-20T23:02:30.798958+00:00"
     },
     {
       "fact_number": 291,
@@ -2893,7 +2901,8 @@
       "narration_voice": "af_aoede",
       "related_video_id": null,
       "music_track_id": "jamendo:382590",
-      "music_track_name": "Tears (Ambient)"
+      "music_track_name": "Tears (Ambient)",
+      "live_published_at": "2026-12-20T23:00:23Z"
     },
     {
       "fact_number": 293,
@@ -2911,6 +2920,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1639803",
       "music_track_name": "After being indestructible"
+    },
+    {
+      "fact_number": 294,
+      "topic": "Obsidian",
+      "state": "playlist_added",
+      "youtube_id": "XdGw2Cazq6Q",
+      "playlist_id": "PLUA2Lnfg4FRI",
+      "title": "Fact 294: 5 Facts You Didn't Know About Obsidian",
+      "category": "Amazing Facts",
+      "published_at": "2026-12-20T23:08:34.940126+00:00",
+      "scheduled_publish_at": "2026-12-22T23:00:00Z",
+      "narration_duration_seconds": 137.25,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_294_obsidian/narration.wav",
+      "narration_voice": "af_bella",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1195819",
+      "music_track_name": "The crossroads of change"
     }
   ],
   "next_fact_number": 191
