@@ -2936,7 +2936,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1639803",
       "music_track_name": "After being indestructible",
-      "live_published_at": "2026-12-21T23:00:27Z"
+      "live_published_at": "2026-12-21T23:00:27Z",
+      "performance": {
+        "views": 287,
+        "likes": 6,
+        "comments": 0,
+        "averageViewPercentage": 60.27,
+        "estimatedMinutesWatched": 219
+      },
+      "performance_captured_at": "2026-12-23T23:02:26.021672+00:00"
     },
     {
       "fact_number": 294,
@@ -2971,7 +2979,8 @@
       "narration_voice": "af_nova",
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
-      "music_track_name": "Swansong"
+      "music_track_name": "Swansong",
+      "live_published_at": "2026-12-23T23:00:02Z"
     },
     {
       "fact_number": 296,
@@ -2989,6 +2998,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1639803",
       "music_track_name": "After being indestructible"
+    },
+    {
+      "fact_number": 297,
+      "topic": "Manta Rays",
+      "state": "playlist_added",
+      "youtube_id": "mNnFndqCMNo",
+      "playlist_id": "PLOOM2rEPGwC0",
+      "title": "Fact 297: 5 Facts You Didn't Know About Manta Rays",
+      "category": "Nature Facts",
+      "published_at": "2026-12-23T23:06:35.040164+00:00",
+      "scheduled_publish_at": "2026-12-25T23:00:00Z",
+      "narration_duration_seconds": 108.55,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_297_manta_rays/narration.wav",
+      "narration_voice": "bm_fable",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1439448",
+      "music_track_name": "Swansong"
     }
   ],
   "next_fact_number": 191
