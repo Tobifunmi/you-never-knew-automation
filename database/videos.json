@@ -2988,7 +2988,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
       "music_track_name": "Swansong",
-      "live_published_at": "2026-12-23T23:00:02Z"
+      "live_published_at": "2026-12-23T23:00:02Z",
+      "performance": {
+        "views": 122,
+        "likes": 12,
+        "comments": 0,
+        "averageViewPercentage": 52.81,
+        "estimatedMinutesWatched": 81
+      },
+      "performance_captured_at": "2026-12-25T23:03:10.131938+00:00"
     },
     {
       "fact_number": 296,
@@ -3023,7 +3031,8 @@
       "narration_voice": "bm_fable",
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
-      "music_track_name": "Swansong"
+      "music_track_name": "Swansong",
+      "live_published_at": "2026-12-25T23:00:17Z"
     },
     {
       "fact_number": 298,
@@ -3041,6 +3050,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1639803",
       "music_track_name": "After being indestructible"
+    },
+    {
+      "fact_number": 299,
+      "topic": "Cordyceps",
+      "state": "playlist_added",
+      "youtube_id": "TOOBbTmWImQ",
+      "playlist_id": "PLUA2Lnfg4FRI",
+      "title": "Fact 299: 5 Facts You Didn't Know About Cordyceps",
+      "category": "Amazing Facts",
+      "published_at": "2026-12-25T23:30:05.806853+00:00",
+      "scheduled_publish_at": "2026-12-27T23:00:00Z",
+      "narration_duration_seconds": 140.35,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_299_cordyceps/narration.wav",
+      "narration_voice": "am_michael",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1576193",
+      "music_track_name": "Slow"
     }
   ],
   "next_fact_number": 191
