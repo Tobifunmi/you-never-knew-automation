@@ -3066,7 +3066,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1639803",
       "music_track_name": "After being indestructible",
-      "live_published_at": "2026-12-26T23:00:05Z"
+      "live_published_at": "2026-12-26T23:00:05Z",
+      "performance": {
+        "views": 22,
+        "likes": 1,
+        "comments": 0,
+        "averageViewPercentage": 44.86,
+        "estimatedMinutesWatched": 24
+      },
+      "performance_captured_at": "2026-12-28T23:02:30.053546+00:00"
     },
     {
       "fact_number": 299,
@@ -3101,7 +3109,8 @@
       "narration_voice": "bm_george",
       "related_video_id": null,
       "music_track_id": "jamendo:843407",
-      "music_track_name": "the end of the innocence"
+      "music_track_name": "the end of the innocence",
+      "live_published_at": "2026-12-28T23:00:29Z"
     },
     {
       "fact_number": 301,
@@ -3119,6 +3128,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1639803",
       "music_track_name": "After being indestructible"
+    },
+    {
+      "fact_number": 302,
+      "topic": "Frost Flowers",
+      "state": "playlist_added",
+      "youtube_id": "AQ0lx2LcI-w",
+      "playlist_id": "PLOOM2rEPGwC0",
+      "title": "Fact 302: 5 Facts You Didn't Know About Frost Flowers",
+      "category": "Nature Facts",
+      "published_at": "2026-12-28T23:13:36.599867+00:00",
+      "scheduled_publish_at": "2026-12-30T23:00:00Z",
+      "narration_duration_seconds": 110.83,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_302_frost_flowers/narration.wav",
+      "narration_voice": "bf_emma",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1439448",
+      "music_track_name": "Swansong"
     }
   ],
   "next_fact_number": 191
