@@ -3092,7 +3092,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1576193",
       "music_track_name": "Slow",
-      "live_published_at": "2026-12-27T23:00:15Z"
+      "live_published_at": "2026-12-27T23:00:15Z",
+      "performance": {
+        "views": 34,
+        "likes": 3,
+        "comments": 0,
+        "averageViewPercentage": 62.78,
+        "estimatedMinutesWatched": 35
+      },
+      "performance_captured_at": "2026-12-29T23:02:31.320120+00:00"
     },
     {
       "fact_number": 300,
@@ -3127,7 +3135,8 @@
       "narration_voice": "am_fenrir",
       "related_video_id": null,
       "music_track_id": "jamendo:1639803",
-      "music_track_name": "After being indestructible"
+      "music_track_name": "After being indestructible",
+      "live_published_at": "2026-12-29T23:00:24Z"
     },
     {
       "fact_number": 302,
@@ -3145,6 +3154,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
       "music_track_name": "Swansong"
+    },
+    {
+      "fact_number": 303,
+      "topic": "Eye of the Sahara",
+      "state": "playlist_added",
+      "youtube_id": "Avay1okWjBY",
+      "playlist_id": "PLUA2Lnfg4FRI",
+      "title": "Fact 303: 5 Facts You Didn't Know About Eye of the Sahara",
+      "category": "Amazing Facts",
+      "published_at": "2026-12-29T23:06:40.215164+00:00",
+      "scheduled_publish_at": "2026-12-31T23:00:00Z",
+      "narration_duration_seconds": 105.38,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_303_eye_of_the_sahara/narration.wav",
+      "narration_voice": "af_heart",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1568720",
+      "music_track_name": "Entering"
     }
   ],
   "next_fact_number": 191
