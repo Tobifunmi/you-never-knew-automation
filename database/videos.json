@@ -3118,7 +3118,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:843407",
       "music_track_name": "the end of the innocence",
-      "live_published_at": "2026-12-28T23:00:29Z"
+      "live_published_at": "2026-12-28T23:00:29Z",
+      "performance": {
+        "views": 182,
+        "likes": 3,
+        "comments": 0,
+        "averageViewPercentage": 84.44,
+        "estimatedMinutesWatched": 265
+      },
+      "performance_captured_at": "2026-12-30T23:40:46.143270+00:00"
     },
     {
       "fact_number": 301,
@@ -3153,7 +3161,8 @@
       "narration_voice": "bf_emma",
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
-      "music_track_name": "Swansong"
+      "music_track_name": "Swansong",
+      "live_published_at": "2026-12-30T23:00:09Z"
     },
     {
       "fact_number": 303,
@@ -3171,6 +3180,23 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1568720",
       "music_track_name": "Entering"
+    },
+    {
+      "fact_number": 304,
+      "topic": "Termite Mounds",
+      "state": "playlist_added",
+      "youtube_id": "C965NkEFMnk",
+      "playlist_id": "PLOOM2rEPGwC0",
+      "title": "Fact 304: 5 Facts You Didn't Know About Termite Mounds",
+      "category": "Nature Facts",
+      "published_at": "2026-12-30T23:49:16.623760+00:00",
+      "scheduled_publish_at": "2027-01-01T23:00:00Z",
+      "narration_duration_seconds": 121.6,
+      "narration_path": "/home/runner/work/you-never-knew-automation/you-never-knew-automation/work/Fact_304_termite_mounds/narration.wav",
+      "narration_voice": "af_bella",
+      "related_video_id": null,
+      "music_track_id": "jamendo:1439448",
+      "music_track_name": "Swansong"
     }
   ],
   "next_fact_number": 191
