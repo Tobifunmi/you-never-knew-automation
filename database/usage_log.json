@@ -1,8 +1,8 @@
 {
   "gemini": {
-    "count": 472,
+    "count": 475,
     "since": "2026-08-21",
-    "last_call": "2026-12-31 23:09 UTC",
+    "last_call": "2027-01-01 23:02 UTC",
     "videos": []
   },
   "jamendo": {
@@ -302,19 +302,19 @@
     "last_call": "2026-12-31 23:11 UTC"
   },
   "youtube_analytics": {
-    "count": 130,
+    "count": 131,
     "since": "2026-08-28",
     "videos": [],
-    "last_call": "2026-12-31 23:02 UTC"
+    "last_call": "2027-01-01 23:02 UTC"
   },
   "youtube_data_status": {
-    "count": 542,
+    "count": 545,
     "since": "2026-08-28",
     "videos": [],
-    "last_call": "2026-12-31 23:15 UTC"
+    "last_call": "2027-01-01 23:02 UTC"
   },
   "kokoro": {
-    "count": 120,
+    "count": 121,
     "since": "2026-08-28",
     "videos": [
       189,
@@ -431,8 +431,9 @@
       302,
       303,
       304,
-      305
+      305,
+      306
     ],
-    "last_call": "2026-12-31 23:11 UTC"
+    "last_call": "2027-01-01 23:04 UTC"
   }
 }

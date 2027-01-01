@@ -3170,7 +3170,15 @@
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
       "music_track_name": "Swansong",
-      "live_published_at": "2026-12-30T23:00:09Z"
+      "live_published_at": "2026-12-30T23:00:09Z",
+      "performance": {
+        "views": 6,
+        "likes": 2,
+        "comments": 0,
+        "averageViewPercentage": 43.8,
+        "estimatedMinutesWatched": 4
+      },
+      "performance_captured_at": "2027-01-01T23:02:24.261382+00:00"
     },
     {
       "fact_number": 303,
@@ -3205,7 +3213,8 @@
       "narration_voice": "af_bella",
       "related_video_id": null,
       "music_track_id": "jamendo:1439448",
-      "music_track_name": "Swansong"
+      "music_track_name": "Swansong",
+      "live_published_at": "2027-01-01T23:00:08Z"
     },
     {
       "fact_number": 305,
