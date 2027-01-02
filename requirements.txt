@@ -4,6 +4,7 @@ google-auth-oauthlib
 python-dotenv
 google-genai
 faster-whisper
+av<19
 nltk
 kokoro>=0.9.4
 preshed<3.0.13
